@@ -80,6 +80,10 @@ When a player has their dynasty set to Online, those events show **Commissioner 
 
 Events that only change the player's own team, or are house rules ("no audibles this game"), are `onlineSafe: true`.
 
+## What you need
+
+Only [Node.js](https://nodejs.org) (the free "LTS" download), which works on Windows, Mac and Linux. No other installs, no build step. Run the commands below in a terminal opened in the project folder (on Windows, Command Prompt or PowerShell is fine).
+
 ## Check your work
 
 Before you open a pull request, run:
@@ -88,9 +92,34 @@ Before you open a pull request, run:
 node tools/check-events.js
 ```
 
-It lists any problems in plain words (missing fields, gaps or overlaps in a table, unknown fill-in words). The same check runs automatically on every pull request. The web page also checks the file when it loads and turns off any table that's broken.
+(or `npm run check`). It lists any problems in plain words: missing fields, gaps or overlaps in a table, unknown fill-in words. The same check runs automatically on every pull request. The web page also checks the file when it loads and turns off any table that's broken.
 
-To try your events in the page, run a local web server from the project folder (`python3 -m http.server 8000`) and open http://localhost:8000.
+## Try it on your computer
+
+The page loads its event list from the web, so double-clicking `index.html` won't work. Start the little test server instead:
+
+```bash
+node tools/serve.js
+```
+
+(or `npm start`), then open http://localhost:8000. Only your computer can see it. Press Ctrl+C to stop.
+
+## Hosting your own copy
+
+It's a plain static site: `index.html`, `style.css`, `app.js`, `validate.js` and the `data` folder. To put it on GitHub Pages: in the repository go to **Settings → Pages**, choose **Deploy from a branch**, pick `main` and `/ (root)`, and save. The page appears at `https://<user>.github.io/<repo>/` a minute later.
+
+The page loads nothing from other websites except the "Graduate" font from Google Fonts. It uses no keys, accounts, cookies or tracking, and saves only to the player's own browser.
+
+## Sanction levels (house rules)
+
+Loosely modeled on the kinds of penalties the NCAA has handed out over the years. The numbers are house rules, not claims about any real case. They're defined in `events.json` under `sanctions`.
+
+| Level | What it means |
+| --- | --- |
+| Probation | No direct penalty, but rolls land 2 points worse for 2 seasons. |
+| Moderate | Max 20 scholarship offers per cycle for 2 seasons. Bowl ban for 1 season. |
+| Heavy | Max 15 offers for 3 seasons, bowl ban for 2 seasons, fewer recruiting visits, and last season's wins are vacated. |
+| Death Penalty | Sim every game of the next season and accept the results, then Heavy penalties for 2 more seasons. |
 
 ## Teams
 

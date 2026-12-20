@@ -1119,7 +1119,7 @@
       var name = r[0] === 1 && r[1] === 1 ? 'Natural 1 · Catastrophe' : r[0] === 20 ? 'Natural 20 · Divine intervention' :
         r[0] === 1 ? 'Catastrophe' : r[1] === 20 ? 'Divine intervention' :
         bandTone(s.evs[0]) === 'bad' ? 'Bad news' : bandTone(s.evs[0]) === 'good' ? 'Good news' : 'Middle of the road';
-      return '<section class="ref-band' + cls + '"><h3><span class="rng">' + label + '</span>' + esc(name) + '</h3><ul>' +
+      return '<section class="ref-band' + cls + '"><h3><span class="rng">' + esc(label) + '</span>' + esc(name) + '</h3><ul>' +
         s.evs.map(function (e) {
           var extra = [];
           if (!e.onlineSafe) extra.push('Online: needs commissioner OK');
@@ -1332,7 +1332,7 @@
     }).catch(function (err) {
       var local = location.protocol === 'file:';
       showLoadError('The event list didn\'t load.', [
-        local ? 'This page has to be opened from a website (like GitHub Pages), not straight from a file on your computer. See the README for an easy way to test it.' :
+        local ? 'This page has to be opened from a website (like GitHub Pages), not straight from a file on your computer. To test on your computer, run "node tools/serve.js" (see CONTRIBUTING.md).' :
           'Check your connection and reload the page.',
         String(err && err.message || err)
       ]);

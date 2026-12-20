@@ -1,92 +1,56 @@
-# DYNASTY D20
+# 🎲 DYNASTY D20
 
 **Roll a d20. Ruin your dynasty. Laugh about it.**
 
-DYNASTY D20 is a tabletop-RPG-style chaos roller for college football video game dynasty modes. Tap **Roll** and you get an event: a suspension, a scandal, a ratings boost, a deal with the devil, or chaos across the whole league. Then you make that change in your game, by hand.
+A dice game for your college football dynasty. Tap **Roll**, get a random event (a suspension, a scandal, a ratings boost, chaos across the league), then make that change in your game yourself.
 
-It works with any game version (NCAA Football 14, College Football 25 and 26, mods like NCAA 14 Revamped, and whatever comes next) and with both offline and online dynasties.
+Works with **NCAA 14** (and mods like Revamped), **College Football 25**, **College Football 26**, and whatever comes next. Offline or online dynasties.
+
+**▶ Play it here:** *(link coming soon)*
 
 <!-- SCREENSHOT PLACEHOLDER: add a phone screenshot at docs/screenshot.png, then replace this comment with:
 ![DYNASTY D20 on a phone](docs/screenshot.png) -->
-> 📸 *Screenshot coming soon.*
 
 ## How to play
 
-1. Open the page on your phone. Nothing to install, no account.
-2. Optional: tap the gear and pick your game and whether your dynasty is offline or online.
-3. Before each game, tap **Roll** on the **Game Week** tab.
-4. Do what the card says in your game. Every card has a **How to do this** tip.
+1. Open the link on your phone. No app, no account, nothing to download.
+2. Tap **Roll** before each game.
+3. Do what the card says in your game. Every card tells you how.
 
-The page keeps track of the season and week for you. Rolling for a game moves to the next week. After week 12 it switches to the postseason. Tap the season pill at the top to fix the week if you need to.
+That's it. The page counts the weeks for you.
 
-### The rolls
+## The rolls
 
-| Tab | When to roll |
-| --- | --- |
-| **Game Week** | Before every game. Mostly suspensions, house rules and small boosts. |
-| Game Week + **Postseason game** | Bowls, title games, playoffs. Players skipping for the draft, coaches leaving, curfew trouble. Turns on by itself after week 12. |
-| Game Week + **Rivalry game** | Bigger swings: two dice are rolled and the wilder one counts. Stolen trophies, painted statues, viral trash talk. |
-| **Offseason** | Once, after your bowl game. Transfers, recruiting swings, training camp. |
-| **New Dynasty** | Once, when you take over a program. Big, long-term deals with the devil. |
-| **League Chaos** | Whenever you want. Picks a random team and position and messes with them. |
+- **Game Week:** before every game.
+  - Tick **Postseason game** for bowls and playoffs (it turns on by itself after week 12).
+  - Tick **Rivalry game** for bigger swings, good and bad.
+- **Offseason:** once, after your bowl game.
+- **New Dynasty:** once, when you take over a school. Deals with the devil.
+- **League Chaos:** any time. Messes with a random team in your league.
 
-A **natural 20** (gold die) is divine intervention. A **natural 1** (black die) is a catastrophe.
+🟡 Gold **20** = something amazing. ⚫ Black **1** = disaster.
 
-### Settings and "More options"
+## Good to know
 
-- **Game and dynasty type.** Changes small help text. If your game can't edit player ratings, events that need it give you a backup effect instead.
-- **Online dynasties.** Anything that changes another team is marked **Commissioner approval needed**, with a backup that only touches your own team, so nobody's league gets wrecked without consent.
-- **League code.** Everyone who types the same code gets the same roll for the same season and week. Great for commissioners. Leave it empty for normal random rolls.
-- **Chaos level.** Mild (fair dice), Spicy (rolls land 2 worse) or Florida Man (4 worse). Natural 1s and 20s always stay.
-- **Which rolls are on.** Turn any table off.
-- **League Chaos teams.** Pick from the whole league, only your conference, or only computer-run teams.
-- **Sanctions.** None, Probation, Moderate, Heavy or Death Penalty. Some catastrophes also bring sanctions, and the app asks: *Apply sanctions? Yes / I'll pretend I didn't see that.* While sanctions are active a banner shows the level and seasons left, and counts down when you start a new season.
-- **Add your own event.** Name, joke, what happens, good or bad. It's saved on your phone and mixed into your rolls.
-- **Copy for Discord / Facebook.** Turns this season's rolls into a post you can paste.
+- **Online league?** Tap the gear and choose **Online**. Anything that would change someone else's team says **Commissioner approval needed**, so nobody's season gets wrecked without asking.
+- **Want everyone in the league to get the same roll?** Have everyone type the same **League code** under *More options*.
+- **Too easy?** Set the chaos level to **Spicy** or **Florida Man** under *More options*.
+- **Got sanctioned?** NCAA-style penalties (scholarship cuts, bowl bans, even the death penalty) show up at the top and count down each season. They're house rules for fun, not real rules.
+- **Have a funny idea?** Tap **Add your own event**. It's saved on your phone and gets mixed into your rolls.
+- **Share the pain.** **Copy for Discord / Facebook** turns your season's rolls into a post.
+- Your rolls are saved on your phone automatically.
 
-Your roll history and settings are saved on your phone automatically. If your browser blocks saving (some private modes do), everything still works; it just won't remember.
+## The fine print
 
-### Sanction levels (house rules)
+- The page never touches your game, saves or rosters. You make every change by hand. No mods, no hacks.
+- It's all made up. No real players, coaches or other real people are named.
+- Fan-made. Not connected to any game publisher, school, conference or the NCAA.
+- No ads, no tracking, no accounts. Your stuff stays on your phone.
 
-These are loosely modeled on the kinds of penalties the NCAA has handed out over the years: probation, scholarship cuts, bowl bans, limits on recruiting visits and contact, vacated wins, and, once, a canceled season. The numbers below are house rules for the game, not claims about any real case.
+## Want to add events?
 
-| Level | What it means |
-| --- | --- |
-| Probation | No direct penalty, but rolls land 2 points worse for 2 seasons. |
-| Moderate | Max 20 scholarship offers per cycle for 2 seasons. Bowl ban for 1 season. |
-| Heavy | Max 15 offers for 3 seasons, bowl ban for 2 seasons, fewer recruiting visits, and last season's wins are vacated. |
-| Death Penalty | Sim every game of the next season and accept the results, then Heavy penalties for 2 more seasons. |
-
-## Rules of the road
-
-- The app never reads, changes or automates your game, saves or rosters. No mods, no scripts. You make every change by hand.
-- Everything is fiction. No real players, coaches or other real people are named.
-- Fan-made. Not affiliated with any game publisher, school, conference or the NCAA.
-
-## Add events to the official list
-
-The event tables live in [`data/events.json`](data/events.json), and the teams in [`data/teams.json`](data/teams.json). Pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: it explains the event format, the no-real-names rule, and the `onlineSafe` flag. A check runs on every pull request to make sure each table still covers 1 to 20.
-
-## Hosting it yourself
-
-It's a plain static site: `index.html`, `style.css`, `app.js`, `validate.js` and the `data` folder. No build step.
-
-**GitHub Pages:** in your repository, go to **Settings → Pages**, choose **Deploy from a branch**, pick `main` and `/ (root)`, and save. Your page appears at `https://<your-user>.github.io/<repo>/` a minute later. (GitHub Pages on a private repository needs a paid GitHub plan; otherwise make the repository public.)
-
-**Testing on your computer:** the page loads its event list over the web, so opening `index.html` straight from a folder won't work. From the project folder run:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then open http://localhost:8000.
-
-**Checking the event file:**
-
-```bash
-node tools/check-events.js
-```
+Send us your best (worst?) ideas! If you know your way around GitHub, see **[CONTRIBUTING.md](CONTRIBUTING.md)**. If you don't, open an issue on this page and describe your event in plain words, and someone will add it.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Free to use and share under the MIT license. See [LICENSE](LICENSE).

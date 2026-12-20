@@ -1,0 +1,11 @@
+{
+  "name": "dynasty-d20",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A d20 chaos roller for college football dynasty modes.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node tools/serve.js",
+    "check": "node tools/check-events.js"
+  }
+}
