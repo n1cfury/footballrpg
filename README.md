@@ -6,7 +6,7 @@ A dice game for your college football dynasty. Tap **Roll**, get a random event 
 
 Works with **NCAA 14** (and mods like Revamped), **College Football 25**, **College Football 26**, and whatever comes next. Offline or online dynasties.
 
-**▶ Play it here:** *(link coming soon)*
+## ▶ [Play it here: n1cfury.github.io/footballrpg](https://n1cfury.github.io/footballrpg/)
 
 <!-- SCREENSHOT PLACEHOLDER: add a phone screenshot at docs/screenshot.png, then replace this comment with:
 ![DYNASTY D20 on a phone](docs/screenshot.png) -->
