@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DYNASTY D20</title>
+  <meta name="description" content="Roll a d20 and add chaos to your college football dynasty: suspensions, scandals, boosts and league-wide mayhem.">
+  <meta name="theme-color" content="#2b7a34">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,4 90,27 90,73 50,96 10,73 10,27' fill='%23f2b632' stroke='%231b2a1e' stroke-width='5'/%3E%3Ctext x='50' y='64' font-size='38' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%231b2a1e'%3E20%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Graduate&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#rollBtn">Skip to the Roll button</a>
+
+  <header class="top">
+    <h1 class="brand">Dynasty <span class="brand-d20">D20</span></h1>
+    <div class="top-row">
+      <button id="trackerBtn" class="tracker" type="button" aria-label="Season and week. Tap to change.">Season 1 · Week 1 of 12</button>
+      <button id="settingsBtn" class="icon-btn" type="button" aria-label="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.7h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.7h4l.4-2.7a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="loadError" class="card error-card" role="alert" hidden></div>
+    <p id="saveNote" class="note-strip" hidden>This phone can't save your roll history, but everything else still works.</p>
+
+    <section id="welcome" class="card welcome" hidden>
+      <h2>How to play</h2>
+      <ol>
+        <li>Tap <strong>Settings</strong> (the gear) and pick your game. Optional.</li>
+        <li>Tap <strong>Roll</strong> before each game.</li>
+        <li>Do what it says in your game, by hand. Laugh. Suffer.</li>
+      </ol>
+      <button id="welcomeOk" class="btn btn-gold" type="button">Got it</button>
+    </section>
+
+    <section id="sanctionBanner" class="sanction-banner" hidden aria-live="polite"></section>
+    <section id="debtBanner" class="card debt-card" hidden></section>
+
+    <nav id="tabs" class="tabs" role="tablist" aria-label="Which roll"></nav>
+    <p id="tableWhen" class="table-when"></p>
+
+    <div id="gameToggles" class="toggles">
+      <label class="toggle" id="postToggleWrap">
+        <input type="checkbox" id="postToggle">
+        <span class="toggle-box" aria-hidden="true"></span>
+        <span>Postseason game</span>
+      </label>
+      <label class="toggle" id="rivalToggleWrap">
+        <input type="checkbox" id="rivalToggle">
+        <span class="toggle-box" aria-hidden="true"></span>
+        <span>Rivalry game</span>
+      </label>
+    </div>
+
+    <div class="dice-zone">
+      <div class="die-wrap" id="dieWrap">
+        <svg id="die" class="die" viewBox="0 0 200 200" aria-hidden="true">
+          <polygon class="die-body" points="100,8 179.7,54 179.7,146 100,192 20.3,146 20.3,54"/>
+          <polygon class="die-face" points="100,40 156,136 44,136"/>
+          <g class="die-edges">
+            <line x1="100" y1="8" x2="100" y2="40"/>
+            <line x1="179.7" y1="54" x2="100" y2="40"/>
+            <line x1="179.7" y1="54" x2="156" y2="136"/>
+            <line x1="179.7" y1="146" x2="156" y2="136"/>
+            <line x1="100" y1="192" x2="156" y2="136"/>
+            <line x1="100" y1="192" x2="44" y2="136"/>
+            <line x1="20.3" y1="146" x2="44" y2="136"/>
+            <line x1="20.3" y1="54" x2="44" y2="136"/>
+            <line x1="20.3" y1="54" x2="100" y2="40"/>
+          </g>
+          <text id="dieNum" class="die-num" x="100" y="117" text-anchor="middle">20</text>
+        </svg>
+        <span id="die2" class="die-mini" hidden aria-hidden="true"></span>
+      </div>
+      <button id="rollBtn" class="roll-btn" type="button">Roll</button>
+      <p id="rollHint" class="roll-hint"></p>
+    </div>
+
+    <section id="result" class="result-zone" aria-live="polite" aria-atomic="true"></section>
+
+    <div id="seasonActions" class="season-actions" hidden>
+      <button id="nextSeasonBtn" class="btn btn-ghost" type="button">Start next season</button>
+    </div>
+
+    <section class="history card" aria-labelledby="histTitle">
+      <div class="history-head">
+        <h2 id="histTitle">Roll history</h2>
+        <button id="copyBtn" class="btn btn-small" type="button">Copy for Discord / Facebook</button>
+      </div>
+      <p id="histStats" class="hist-stats"></p>
+      <ol id="log" class="log"></ol>
+      <p id="logEmpty" class="log-empty">No rolls yet. Go on. Tempt fate.</p>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <button id="refBtn" class="btn btn-ghost" type="button">Every event</button>
+    <button id="addBtn" class="btn btn-ghost" type="button">Add your own event</button>
+    <button id="settingsBtn2" class="btn btn-ghost" type="button">Settings</button>
+    <p class="fineprint">A fan-made dice game. Not affiliated with any game publisher, school or league. All events are fiction. You make every change in your game by hand.</p>
+  </footer>
+
+  <!-- Settings -->
+  <dialog id="settingsDlg" class="sheet" aria-labelledby="settingsTitle">
+    <div class="sheet-head">
+      <h2 id="settingsTitle">Settings</h2>
+      <button class="btn btn-gold btn-small" type="button" data-close>Done</button>
+    </div>
+    <div class="sheet-body">
+      <fieldset>
+        <legend>Which game are you playing?</legend>
+        <div id="versionChoices" class="choices"></div>
+        <p id="versionHelp" class="help"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>What kind of dynasty?</legend>
+        <div class="choices two">
+          <label class="choice"><input type="radio" name="dynasty" value="offline"><span><strong>Offline</strong><small>Just you (or you and friends on one console)</small></span></label>
+          <label class="choice"><input type="radio" name="dynasty" value="online"><span><strong>Online</strong><small>A league with other people</small></span></label>
+        </div>
+        <p class="help" id="onlineHelp" hidden>Online: anything that changes another team says <strong>Commissioner approval needed</strong> and gives you a version that only touches your own team.</p>
+      </fieldset>
+
+      <label class="field">
+        <span class="field-label">Your team (optional)</span>
+        <select id="myTeam"></select>
+      </label>
+
+      <details class="more">
+        <summary>More options</summary>
+
+        <fieldset>
+          <legend>Chaos level</legend>
+          <div id="chaosChoices" class="choices"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Which rolls are on?</legend>
+          <div id="tableSwitches" class="switch-list"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>League Chaos picks teams from</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="chaosPick" value="all"><span><strong>The whole league</strong></span></label>
+            <label class="choice"><input type="radio" name="chaosPick" value="conf"><span><strong>Only my conference</strong><small id="confHint">Pick your team above first.</small></span></label>
+            <label class="choice"><input type="radio" name="chaosPick" value="cpu"><span><strong>Only computer-run teams</strong><small>Skips your team and the teams below.</small></span></label>
+          </div>
+          <div class="field">
+            <span class="field-label">Teams run by people</span>
+            <select id="humanAdd" aria-label="Add a team run by a person"></select>
+            <ul id="humanList" class="chips"></ul>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>League code</legend>
+          <input id="leagueCode" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Example: couch-league" maxlength="60">
+          <p class="help">Everyone who types the same code gets the same roll for the same season and week, so the whole league sees the same result. Leave it empty for normal random rolls.</p>
+          <p class="help small">While a code is on, your own events are left out so everyone matches. Use the same chaos level as your league.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Player ratings</legend>
+          <div class="choices three">
+            <label class="choice"><input type="radio" name="ratingEdits" value="auto"><span><strong>Auto</strong><small>Based on your game</small></span></label>
+            <label class="choice"><input type="radio" name="ratingEdits" value="yes"><span><strong>I can edit them</strong></span></label>
+            <label class="choice"><input type="radio" name="ratingEdits" value="no"><span><strong>I can't</strong></span></label>
+          </div>
+          <p class="help small">If you can't change ratings, events that need it give you a backup effect instead.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Sanctions</legend>
+          <p id="sanctionNow" class="help"></p>
+          <div class="row">
+            <select id="sanctionPick" aria-label="Sanction level"></select>
+            <button id="sanctionApply" class="btn btn-small" type="button">Apply</button>
+          </div>
+          <p id="sanctionAbout" class="help small"></p>
+          <p id="sanctionHistory" class="help small"></p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Look</legend>
+          <div class="choices three">
+            <label class="choice"><input type="radio" name="theme" value="auto"><span><strong>Auto</strong></span></label>
+            <label class="choice"><input type="radio" name="theme" value="light"><span><strong>Light</strong></span></label>
+            <label class="choice"><input type="radio" name="theme" value="dark"><span><strong>Dark</strong></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Start over</legend>
+          <div class="row wrap">
+            <button id="clearLog" class="btn btn-small btn-danger" type="button">Clear roll history</button>
+            <button id="resetAll" class="btn btn-small btn-danger" type="button">Reset everything</button>
+          </div>
+        </fieldset>
+      </details>
+    </div>
+  </dialog>
+
+  <!-- Season / week -->
+  <dialog id="trackerDlg" class="sheet small-sheet" aria-labelledby="trackerTitle">
+    <div class="sheet-head">
+      <h2 id="trackerTitle">Season &amp; week</h2>
+      <button class="btn btn-gold btn-small" type="button" data-close>Done</button>
+    </div>
+    <div class="sheet-body">
+      <p class="help">Rolling for a game moves to the next week by itself. Fix it here if you need to.</p>
+      <div class="stepper">
+        <span class="stepper-label">Season</span>
+        <button type="button" class="step" data-step="season" data-dir="-1" aria-label="Previous season">−</button>
+        <output id="seasonOut" aria-live="polite">1</output>
+        <button type="button" class="step" data-step="season" data-dir="1" aria-label="Next season">+</button>
+      </div>
+      <div class="stepper">
+        <span class="stepper-label">Week</span>
+        <button type="button" class="step" data-step="week" data-dir="-1" aria-label="Previous week">−</button>
+        <output id="weekOut" aria-live="polite">1</output>
+        <button type="button" class="step" data-step="week" data-dir="1" aria-label="Next week">+</button>
+      </div>
+      <p class="help small">After week 12 comes the postseason (title games, bowls, playoffs).</p>
+      <button id="trackerNextSeason" class="btn btn-gold wide" type="button">Start next season</button>
+    </div>
+  </dialog>
+
+  <!-- Reference -->
+  <dialog id="refDlg" class="sheet" aria-labelledby="refTitle">
+    <div class="sheet-head">
+      <h2 id="refTitle">Every event</h2>
+      <button class="btn btn-gold btn-small" type="button" data-close>Done</button>
+    </div>
+    <div class="sheet-body">
+      <div id="refTabs" class="tabs small-tabs" role="tablist" aria-label="Which list"></div>
+      <p id="refNote" class="help small"></p>
+      <div id="refBody"></div>
+    </div>
+  </dialog>
+
+  <!-- Add your own -->
+  <dialog id="addDlg" class="sheet" aria-labelledby="addTitle">
+    <div class="sheet-head">
+      <h2 id="addTitle">Add your own event</h2>
+      <button class="btn btn-gold btn-small" type="button" data-close>Done</button>
+    </div>
+    <div class="sheet-body">
+      <form id="addForm" novalidate>
+        <label class="field">
+          <span class="field-label">Which roll?</span>
+          <select id="addTable"></select>
+        </label>
+        <label class="field">
+          <span class="field-label">Name it</span>
+          <input id="addTitleIn" type="text" maxlength="60" placeholder="Example: Mascot Stuck in a Tree">
+        </label>
+        <label class="field">
+          <span class="field-label">The joke</span>
+          <textarea id="addFlavor" rows="2" maxlength="240" placeholder="Example: The mascot climbed a tree to celebrate. The fire department is not amused."></textarea>
+        </label>
+        <label class="field">
+          <span class="field-label">What happens in your game</span>
+          <textarea id="addEffect" rows="2" maxlength="240" placeholder="Example: Play this game one difficulty level harder."></textarea>
+        </label>
+        <fieldset>
+          <legend>Good or bad for you?</legend>
+          <div class="choices two">
+            <label class="choice"><input type="radio" name="addTone" value="good"><span><strong>Good</strong></span></label>
+            <label class="choice"><input type="radio" name="addTone" value="bad" checked><span><strong>Bad</strong></span></label>
+          </div>
+        </fieldset>
+        <p id="addError" class="form-error" role="alert"></p>
+        <button class="btn btn-gold wide" type="submit">Save my event</button>
+        <p class="help small">Saved on this phone and mixed into your rolls. Want it in the official list for everyone? See "Contributing" on the project's GitHub page.</p>
+      </form>
+      <h3 class="sub">Your events</h3>
+      <ul id="customList" class="custom-list"></ul>
+      <p id="customEmpty" class="help">You haven't added any yet.</p>
+    </div>
+  </dialog>
+
+  <!-- Copy fallback -->
+  <dialog id="copyDlg" class="sheet small-sheet" aria-labelledby="copyTitle">
+    <div class="sheet-head">
+      <h2 id="copyTitle">Copy your post</h2>
+      <button class="btn btn-gold btn-small" type="button" data-close>Done</button>
+    </div>
+    <div class="sheet-body">
+      <p class="help">Press and hold in the box, choose Select All, then Copy.</p>
+      <textarea id="copyText" rows="12" readonly></textarea>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="validate.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

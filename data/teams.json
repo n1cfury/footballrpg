@@ -1,0 +1,49 @@
+{
+  "about": "FBS teams grouped by conference, used by League Chaos to pick random teams. Based on announced 2026 conference lineups. Older games (like NCAA 14) use older conferences, so if a picked team isn't in your game, just tap \"Pick another team\". Fix or add teams with a pull request.",
+  "conferences": [
+    {
+      "name": "ACC",
+      "teams": ["Boston College", "California", "Clemson", "Duke", "Florida State", "Georgia Tech", "Louisville", "Miami", "NC State", "North Carolina", "Pittsburgh", "SMU", "Stanford", "Syracuse", "Virginia", "Virginia Tech", "Wake Forest"]
+    },
+    {
+      "name": "Big Ten",
+      "teams": ["Illinois", "Indiana", "Iowa", "Maryland", "Michigan", "Michigan State", "Minnesota", "Nebraska", "Northwestern", "Ohio State", "Oregon", "Penn State", "Purdue", "Rutgers", "UCLA", "USC", "Washington", "Wisconsin"]
+    },
+    {
+      "name": "Big 12",
+      "teams": ["Arizona", "Arizona State", "Baylor", "BYU", "Cincinnati", "Colorado", "Houston", "Iowa State", "Kansas", "Kansas State", "Oklahoma State", "TCU", "Texas Tech", "UCF", "Utah", "West Virginia"]
+    },
+    {
+      "name": "SEC",
+      "teams": ["Alabama", "Arkansas", "Auburn", "Florida", "Georgia", "Kentucky", "LSU", "Mississippi State", "Missouri", "Oklahoma", "Ole Miss", "South Carolina", "Tennessee", "Texas", "Texas A&M", "Vanderbilt"]
+    },
+    {
+      "name": "American",
+      "teams": ["Army", "Charlotte", "East Carolina", "Florida Atlantic", "Memphis", "Navy", "North Texas", "Rice", "South Florida", "Temple", "Tulane", "Tulsa", "UAB", "UTSA"]
+    },
+    {
+      "name": "Conference USA",
+      "teams": ["Delaware", "FIU", "Jacksonville State", "Kennesaw State", "Liberty", "Middle Tennessee", "Missouri State", "New Mexico State", "Sam Houston", "Western Kentucky"]
+    },
+    {
+      "name": "MAC",
+      "teams": ["Akron", "Ball State", "Bowling Green", "Buffalo", "Central Michigan", "Eastern Michigan", "Kent State", "Miami (OH)", "Ohio", "Sacramento State", "Toledo", "UMass", "Western Michigan"]
+    },
+    {
+      "name": "Mountain West",
+      "teams": ["Air Force", "Hawaii", "Nevada", "New Mexico", "North Dakota State", "Northern Illinois", "San Jose State", "UNLV", "UTEP", "Wyoming"]
+    },
+    {
+      "name": "Pac-12",
+      "teams": ["Boise State", "Colorado State", "Fresno State", "Oregon State", "San Diego State", "Texas State", "Utah State", "Washington State"]
+    },
+    {
+      "name": "Sun Belt",
+      "teams": ["Appalachian State", "Arkansas State", "Coastal Carolina", "Georgia Southern", "Georgia State", "James Madison", "Louisiana", "Louisiana Tech", "Marshall", "Old Dominion", "South Alabama", "Southern Miss", "Troy", "UL Monroe"]
+    },
+    {
+      "name": "Independent",
+      "teams": ["Notre Dame", "UConn"]
+    }
+  ]
+}

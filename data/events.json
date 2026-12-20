@@ -1,0 +1,2983 @@
+{
+  "formatVersion": 1,
+  "about": "DYNASTY D20 event tables. Each table's ranges must cover 1-20 with no gaps or overlaps. Events with the exact same range share that slot, and one of them is picked at random. See CONTRIBUTING.md.",
+  "tables": [
+    {
+      "id": "gameweek",
+      "name": "Game Week",
+      "short": "Game Week",
+      "when": "Roll before each game.",
+      "tab": true
+    },
+    {
+      "id": "offseason",
+      "name": "Offseason",
+      "short": "Offseason",
+      "when": "Roll once after your bowl game (or after your last game).",
+      "tab": true
+    },
+    {
+      "id": "newdynasty",
+      "name": "New Dynasty Scandal",
+      "short": "New Dynasty",
+      "when": "Roll once when you take over a program. Deals with the devil.",
+      "tab": true
+    },
+    {
+      "id": "chaos",
+      "name": "League Chaos",
+      "short": "League Chaos",
+      "when": "Shake up the whole league. Roll whenever you want.",
+      "tab": true
+    },
+    {
+      "id": "postseason",
+      "name": "Postseason",
+      "short": "Postseason",
+      "when": "Used when \"Postseason game\" is checked: bowls, title games, playoffs.",
+      "tab": false
+    },
+    {
+      "id": "rivalry",
+      "name": "Rivalry Game",
+      "short": "Rivalry",
+      "when": "Used when \"Rivalry game\" is checked. Bigger swings both ways.",
+      "tab": false
+    }
+  ],
+  "chaosLevels": [
+    {
+      "id": "mild",
+      "name": "Mild",
+      "shift": 0,
+      "about": "Fair dice."
+    },
+    {
+      "id": "spicy",
+      "name": "Spicy",
+      "shift": -2,
+      "about": "Rolls land 2 points worse (natural 1s and 20s stay)."
+    },
+    {
+      "id": "floridaMan",
+      "name": "Florida Man",
+      "shift": -4,
+      "about": "Rolls land 4 points worse. Bring bail money."
+    }
+  ],
+  "effectTypes": {
+    "BENCH": {
+      "name": "Bench",
+      "howTo": "Open your depth chart and move him below his backup. Move him back when the games are up."
+    },
+    "RATING": {
+      "name": "Ratings",
+      "howTo": "Edit the player and change his ratings (raising or lowering a few key ratings moves his overall)."
+    },
+    "CUT": {
+      "name": "Cut",
+      "howTo": "Release the player from your roster. If your game won't let you, put him at the bottom of the depth chart for the rest of the season."
+    },
+    "RECRUITING": {
+      "name": "Recruiting",
+      "howTo": "Do this on your recruiting board."
+    },
+    "HANDICAP": {
+      "name": "House rule",
+      "howTo": "Change the setting before kickoff (difficulty is in your game's settings), or just follow the rule while you play."
+    },
+    "SIM": {
+      "name": "Sim",
+      "howTo": "When the game comes up on your schedule, choose to sim it instead of playing, and keep the result."
+    },
+    "LEAGUE": {
+      "name": "League",
+      "howTo": "Offline: open the other team's roster or depth chart and make the change. Online: ask your commissioner."
+    },
+    "NONE": {
+      "name": "Nothing",
+      "howTo": "Nothing to change. Just play."
+    }
+  },
+  "versions": [
+    {
+      "id": "ncaa14",
+      "name": "NCAA Football 14",
+      "note": "Includes mods like NCAA 14 Revamped.",
+      "ratingEdits": true,
+      "ratingEditsOnline": false,
+      "help": "In NCAA 14, rating changes are made with Edit Player from your roster. Depth chart changes are in your team's depth chart screen."
+    },
+    {
+      "id": "cfb25",
+      "name": "College Football 25",
+      "note": "",
+      "ratingEdits": false,
+      "ratingEditsOnline": false,
+      "help": "College Football 25's dynasty mode usually won't let you change ratings, so you'll get a backup effect instead. If your game can, turn on \"I can edit player ratings\" under More options."
+    },
+    {
+      "id": "cfb26",
+      "name": "College Football 26",
+      "note": "",
+      "ratingEdits": false,
+      "ratingEditsOnline": false,
+      "help": "If your dynasty won't let you change ratings, you'll get a backup effect instead. If it can, turn on \"I can edit player ratings\" under More options."
+    },
+    {
+      "id": "other",
+      "name": "Other / newer game",
+      "note": "",
+      "ratingEdits": true,
+      "ratingEditsOnline": false,
+      "help": "Look for something like \"Edit Player\" or \"Roster\" in your dynasty menus. If you can't change ratings, turn off \"I can edit player ratings\" under More options."
+    }
+  ],
+  "positions": {
+    "any": [
+      "QB",
+      "HB",
+      "WR",
+      "TE",
+      "LT",
+      "LG",
+      "C",
+      "RG",
+      "RT",
+      "DE",
+      "DT",
+      "OLB",
+      "MLB",
+      "CB",
+      "FS",
+      "SS"
+    ],
+    "offense": [
+      "QB",
+      "HB",
+      "WR",
+      "TE",
+      "LT",
+      "LG",
+      "C",
+      "RG",
+      "RT"
+    ],
+    "defense": [
+      "DE",
+      "DT",
+      "OLB",
+      "MLB",
+      "CB",
+      "FS",
+      "SS"
+    ],
+    "skill": [
+      "HB",
+      "WR",
+      "TE"
+    ]
+  },
+  "positionNames": {
+    "QB": "QB",
+    "HB": "HB",
+    "WR": "WR",
+    "TE": "TE",
+    "LT": "left tackle",
+    "LG": "left guard",
+    "C": "center",
+    "RG": "right guard",
+    "RT": "right tackle",
+    "DE": "defensive end",
+    "DT": "defensive tackle",
+    "OLB": "outside linebacker",
+    "MLB": "middle linebacker",
+    "CB": "cornerback",
+    "FS": "free safety",
+    "SS": "strong safety",
+    "K": "kicker",
+    "P": "punter"
+  },
+  "sanctions": {
+    "levels": [
+      {
+        "id": "none",
+        "name": "None",
+        "about": "Clean as a whistle. Allegedly.",
+        "seasons": []
+      },
+      {
+        "id": "probation",
+        "name": "Probation",
+        "about": "No direct penalty, but bad events hit harder for 2 seasons.",
+        "seasons": [
+          {
+            "rollShift": -2
+          },
+          {
+            "rollShift": -2
+          }
+        ]
+      },
+      {
+        "id": "moderate",
+        "name": "Moderate",
+        "about": "Fewer scholarships for 2 seasons and a 1-season bowl ban.",
+        "seasons": [
+          {
+            "scholarshipCap": 20,
+            "bowlBan": true
+          },
+          {
+            "scholarshipCap": 20
+          }
+        ]
+      },
+      {
+        "id": "heavy",
+        "name": "Heavy",
+        "about": "Big scholarship cuts for 3 seasons, a 2-season bowl ban, fewer recruiting visits, and last season's wins are vacated.",
+        "seasons": [
+          {
+            "scholarshipCap": 15,
+            "bowlBan": true,
+            "visitLimit": true,
+            "vacate": true
+          },
+          {
+            "scholarshipCap": 15,
+            "bowlBan": true,
+            "visitLimit": true
+          },
+          {
+            "scholarshipCap": 15,
+            "visitLimit": true
+          }
+        ]
+      },
+      {
+        "id": "death",
+        "name": "Death Penalty",
+        "about": "Sim every game of the next season and accept the results, then Heavy penalties for 2 more seasons.",
+        "seasons": [
+          {
+            "simAll": true,
+            "bowlBan": true
+          },
+          {
+            "scholarshipCap": 15,
+            "bowlBan": true,
+            "visitLimit": true
+          },
+          {
+            "scholarshipCap": 15,
+            "bowlBan": true,
+            "visitLimit": true
+          }
+        ]
+      }
+    ],
+    "rules": {
+      "rollShift": {
+        "text": "Bad luck: every roll lands {n} points worse (natural 1s and 20s stay).",
+        "howTo": "Nothing to do. The app adjusts your rolls."
+      },
+      "scholarshipCap": {
+        "text": "Offer no more than {n} scholarships this recruiting cycle.",
+        "howTo": "Count your offers on the recruiting board and stop at {n}."
+      },
+      "bowlBan": {
+        "text": "Bowl ban: no postseason this season.",
+        "howTo": "If you make a bowl or title game, sim it and take the loss, or skip it."
+      },
+      "visitLimit": {
+        "text": "Fewer visits and less contact: no more than 2 recruit visits per week, and spend only half your weekly recruiting time or points.",
+        "howTo": "Stop at half your weekly recruiting budget and schedule at most 2 visits a week."
+      },
+      "vacate": {
+        "text": "Last season's wins are vacated.",
+        "howTo": "Nothing to change in your game. It's on your permanent record (and in the roll history)."
+      },
+      "simAll": {
+        "text": "Sim every game this season and accept the results.",
+        "howTo": "Choose sim for every game on your schedule. No playing, no do-overs."
+      }
+    },
+    "history": "The NCAA's harshest penalty is nicknamed the \"death penalty.\" It has been given to a major football program only once: SMU in 1987, which had its 1987 season canceled. SMU then chose not to play in 1988 either."
+  },
+  "events": [
+    {
+      "id": "gw-gator-drivethru",
+      "table": "gameweek",
+      "range": [
+        1,
+        1
+      ],
+      "tone": "bad",
+      "title": "Gator in the Drive-Thru",
+      "flavor": "Your starting QB was arrested riding an alligator through a 24-hour waffle restaurant drive-thru. The gator has a better lawyer.",
+      "effect": "Your starting QB is suspended for 3 games.",
+      "effectType": "BENCH",
+      "howTo": "Open your depth chart and put your backup QB first. Move the starter back after 3 games.",
+      "onlineSafe": true,
+      "tags": [
+        "arrest",
+        "florida-man",
+        "nat1"
+      ]
+    },
+    {
+      "id": "gw-golf-cart-pond",
+      "table": "gameweek",
+      "range": [
+        1,
+        1
+      ],
+      "tone": "bad",
+      "title": "Golf Cart Pond Plunge",
+      "flavor": "Your starting {pos} stole the athletic director's golf cart and drove it into the campus pond. The ducks are pressing charges.",
+      "effect": "Your starting {pos} is suspended for 4 games, and you play this game one difficulty level harder.",
+      "effectType": "BENCH",
+      "howTo": "Move him below his backup on the depth chart for 4 games, then raise the difficulty for this game only.",
+      "onlineSafe": true,
+      "tags": [
+        "arrest",
+        "nat1"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "gw-claw-machine-brawl",
+      "table": "gameweek",
+      "range": [
+        1,
+        1
+      ],
+      "tone": "bad",
+      "title": "Claw Machine Brawl",
+      "flavor": "Your entire secondary got into a brawl at a pizza arcade over a claw machine. Nobody got the stuffed giraffe.",
+      "effect": "Both starting safeties and your best cornerback sit out this game and the next one.",
+      "effectType": "BENCH",
+      "howTo": "Move all three down to second string on the depth chart for 2 games.",
+      "onlineSafe": true,
+      "tags": [
+        "brawl",
+        "nat1"
+      ]
+    },
+    {
+      "id": "gw-fake-id",
+      "table": "gameweek",
+      "range": [
+        2,
+        4
+      ],
+      "tone": "bad",
+      "title": "The Sovereign State of Nebrahoma",
+      "flavor": "Your starting {pos} tried to buy beer with a fake ID from a state that doesn't exist. The cashier was a geography major.",
+      "effect": "Your starting {pos} is suspended for 2 games.",
+      "effectType": "BENCH",
+      "howTo": "Open your depth chart and move him to second string for 2 games.",
+      "onlineSafe": true,
+      "tags": [
+        "arrest"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "gw-raccoon-ban",
+      "table": "gameweek",
+      "range": [
+        2,
+        4
+      ],
+      "tone": "bad",
+      "title": "Raccoon Non Grata",
+      "flavor": "Your star WR's emotional support raccoon was banned from the football facility. He is not coping.",
+      "effect": "Your best WR loses 4 OVR for the rest of the season.",
+      "effectType": "RATING",
+      "howTo": "Lower his overall by about 4 points (drop his catching and route running a few points each).",
+      "fallback": "Your best WR drops to third string for 2 games while he grieves.",
+      "onlineSafe": true,
+      "tags": [
+        "animals"
+      ]
+    },
+    {
+      "id": "gw-bird-strike",
+      "table": "gameweek",
+      "range": [
+        2,
+        4
+      ],
+      "tone": "bad",
+      "title": "Bird Strike",
+      "flavor": "A seagull hit your kicker mid-kick at practice. Now he flinches at every bird, plane and drone.",
+      "effect": "Your kicker loses 10 Kick Accuracy for the rest of the season.",
+      "effectType": "RATING",
+      "howTo": "Lower his kick accuracy rating by 10.",
+      "fallback": "No field goals longer than 35 yards for the rest of the season. Go for it or punt.",
+      "onlineSafe": true,
+      "tags": [
+        "kicker",
+        "animals"
+      ]
+    },
+    {
+      "id": "gw-group-chat-leak",
+      "table": "gameweek",
+      "range": [
+        2,
+        4
+      ],
+      "tone": "bad",
+      "title": "Leaked Group Chat",
+      "flavor": "Your offensive line's group chat leaked. It's 90% memes about the head coach's haircut.",
+      "effect": "No audibles or hot routes this game.",
+      "effectType": "HANDICAP",
+      "howTo": "Just don't change plays at the line. Snap whatever you called in the huddle.",
+      "onlineSafe": true,
+      "tags": [
+        "social-media"
+      ]
+    },
+    {
+      "id": "gw-mascot-fistfight",
+      "table": "gameweek",
+      "range": [
+        2,
+        4
+      ],
+      "tone": "bad",
+      "title": "Mascot Fistfight",
+      "flavor": "Your mascot got into a fistfight with the opponent's mascot at a pep rally. Both heads came off. Children cried.",
+      "effect": "Play this game one difficulty level harder.",
+      "effectType": "HANDICAP",
+      "howTo": "Change the difficulty in your game settings before kickoff, then change it back after the game.",
+      "onlineSafe": true,
+      "tags": [
+        "mascot"
+      ]
+    },
+    {
+      "id": "gw-scooter-sidewalk",
+      "table": "gameweek",
+      "range": [
+        2,
+        4
+      ],
+      "tone": "bad",
+      "title": "Scooter Menace",
+      "flavor": "Your starting HB was cited for riding a rental scooter through the library at full speed. During finals.",
+      "effect": "Your starting HB sits this game. Your backup starts.",
+      "effectType": "BENCH",
+      "howTo": "Swap your top two HBs on the depth chart. Swap them back after the game.",
+      "onlineSafe": true,
+      "tags": [
+        "arrest"
+      ]
+    },
+    {
+      "id": "gw-tutoring-center",
+      "table": "gameweek",
+      "range": [
+        5,
+        7
+      ],
+      "tone": "bad",
+      "title": "Creative Writing Center",
+      "flavor": "Turns out the tutoring center has been writing everyone's papers. In crayon.",
+      "effect": "Your starting {pos} is academically ineligible for this game.",
+      "effectType": "BENCH",
+      "howTo": "Move him to second string for this game only.",
+      "onlineSafe": true,
+      "tags": [
+        "academics"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "gw-bowling-alley",
+      "table": "gameweek",
+      "range": [
+        5,
+        7
+      ],
+      "tone": "bad",
+      "title": "3 A.M. Strike Zone",
+      "flavor": "Your coach got caught recruiting at a bowling alley at 3 a.m. He claims the recruit 'had a great arm.'",
+      "effect": "No recruiting actions this week: no calls, no offers, no visits.",
+      "effectType": "RECRUITING",
+      "howTo": "Skip your recruiting board this week. Don't spend any recruiting time or points.",
+      "onlineSafe": true,
+      "tags": [
+        "recruiting"
+      ]
+    },
+    {
+      "id": "gw-analytics-intern",
+      "table": "gameweek",
+      "range": [
+        5,
+        7
+      ],
+      "tone": "bad",
+      "title": "The Analytics Intern Took Over",
+      "flavor": "An intern with a spreadsheet seized the headset. He has never seen a punt and doesn't plan to.",
+      "effect": "You must go for it on every 4th down in your opponent's half of the field this game.",
+      "effectType": "HANDICAP",
+      "howTo": "No punts or field goals once you cross midfield. Go for it every time.",
+      "onlineSafe": true,
+      "tags": [
+        "4th-down"
+      ]
+    },
+    {
+      "id": "gw-podcast-hot-mic",
+      "table": "gameweek",
+      "range": [
+        5,
+        7
+      ],
+      "tone": "bad",
+      "title": "Hot Mic on the Podcast",
+      "flavor": "Your head coach called this week's opponent 'a glorified high school team' on a podcast. They heard.",
+      "effect": "You can't use any timeouts in the first half.",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "social-media"
+      ]
+    },
+    {
+      "id": "gw-sushi-night",
+      "table": "gameweek",
+      "range": [
+        5,
+        7
+      ],
+      "tone": "bad",
+      "title": "Dining Hall Sushi Night",
+      "flavor": "The dining hall tried gas station sushi as a cost-saving measure. It did not save anything.",
+      "effect": "Your starting {pos} and starting {pos2} sit out the first half. Their backups start.",
+      "effectType": "BENCH",
+      "howTo": "Move both down the depth chart before kickoff, then move them back at halftime.",
+      "onlineSafe": true,
+      "tags": [
+        "food"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "gw-quiet-week",
+      "table": "gameweek",
+      "range": [
+        8,
+        13
+      ],
+      "tone": "neutral",
+      "title": "A Quiet Week",
+      "flavor": "Nobody got arrested. Nobody went viral. The compliance office is deeply suspicious.",
+      "effect": "No effect. Play it straight.",
+      "effectType": "NONE",
+      "onlineSafe": true,
+      "tags": [
+        "quiet"
+      ]
+    },
+    {
+      "id": "gw-long-snapper-famous",
+      "table": "gameweek",
+      "range": [
+        8,
+        13
+      ],
+      "tone": "neutral",
+      "title": "Long Snapper Goes Viral",
+      "flavor": "Your long snapper's dance video got 40 million views. He's now the most famous person on campus.",
+      "effect": "No game effect. You must celebrate your first touchdown with a celebration if your game lets you.",
+      "effectType": "NONE",
+      "onlineSafe": true,
+      "tags": [
+        "social-media"
+      ]
+    },
+    {
+      "id": "gw-sprinklers",
+      "table": "gameweek",
+      "range": [
+        8,
+        13
+      ],
+      "tone": "neutral",
+      "title": "Sprinkler Ambush",
+      "flavor": "The practice field sprinklers turned on during passing drills. Twice.",
+      "effect": "Your first 3 plays of the game must be runs.",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "weather"
+      ]
+    },
+    {
+      "id": "gw-trick-play-tuesday",
+      "table": "gameweek",
+      "range": [
+        8,
+        13
+      ],
+      "tone": "neutral",
+      "title": "Trick Play Tuesday",
+      "flavor": "Your offensive coordinator watched a backyard football video and got ideas.",
+      "effect": "Call at least one trick play this game (reverse, flea flicker, fake punt or fake field goal).",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "trick-play"
+      ]
+    },
+    {
+      "id": "gw-nap-pods",
+      "table": "gameweek",
+      "range": [
+        8,
+        13
+      ],
+      "tone": "neutral",
+      "title": "Nap Pods Installed",
+      "flavor": "The athletic department spent the weight room budget on nap pods. The players have never been happier.",
+      "effect": "No effect. Everyone is well rested.",
+      "effectType": "NONE",
+      "onlineSafe": true,
+      "tags": [
+        "facilities"
+      ]
+    },
+    {
+      "id": "gw-hype-video",
+      "table": "gameweek",
+      "range": [
+        8,
+        13
+      ],
+      "tone": "neutral",
+      "title": "Hype Video Hit Different",
+      "flavor": "The social media intern made a hype video set to dramatic movie trailer music. Even the punter teared up.",
+      "effect": "Pick one starter. He gets +2 OVR.",
+      "effectType": "RATING",
+      "howTo": "Raise his overall by about 2 points.",
+      "fallback": "Your first drive must include a deep pass. That's it, that's the effect.",
+      "onlineSafe": true,
+      "tags": [
+        "hype"
+      ]
+    },
+    {
+      "id": "gw-chalk-talk",
+      "table": "gameweek",
+      "range": [
+        14,
+        16
+      ],
+      "tone": "good",
+      "title": "It Finally Clicked",
+      "flavor": "Your starting {pos} finally understood the playbook. He was holding it upside down.",
+      "effect": "Your starting {pos} gets +3 OVR.",
+      "effectType": "RATING",
+      "howTo": "Raise his overall by about 3 points.",
+      "fallback": "Play this game one difficulty level easier.",
+      "onlineSafe": true,
+      "tags": [
+        "boost"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "gw-walk-on-hero",
+      "table": "gameweek",
+      "range": [
+        14,
+        16
+      ],
+      "tone": "good",
+      "title": "Walk-On Hero",
+      "flavor": "A walk-on at {pos} took his girlfriend to the team banquet and accidentally became a leader.",
+      "effect": "Your best backup at {pos} gets +4 OVR and starts this game.",
+      "effectType": "RATING",
+      "howTo": "Raise his overall by about 4 points and put him first on the depth chart for this game.",
+      "fallback": "Your best backup at {pos} starts this game, and you play one difficulty level easier.",
+      "onlineSafe": true,
+      "tags": [
+        "boost"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "gw-blackout-crowd",
+      "table": "gameweek",
+      "range": [
+        14,
+        16
+      ],
+      "tone": "good",
+      "title": "Blackout Crowd",
+      "flavor": "The fans all wore black. Several also wore face paint, capes and one wore a full suit of armor.",
+      "effect": "Play this game one difficulty level easier.",
+      "effectType": "HANDICAP",
+      "howTo": "Lower the difficulty before kickoff and put it back after the game.",
+      "onlineSafe": true,
+      "tags": [
+        "crowd"
+      ]
+    },
+    {
+      "id": "gw-recruit-saw-it",
+      "table": "gameweek",
+      "range": [
+        14,
+        16
+      ],
+      "tone": "good",
+      "title": "The Recruit Was Watching",
+      "flavor": "Your top recruit was in the stands and loved the vibes (and the free hot dogs).",
+      "effect": "Your top uncommitted recruit gets your biggest pitch this week. It doesn't count against your weekly recruiting limit.",
+      "effectType": "RECRUITING",
+      "howTo": "On your recruiting board, give him the most time, points or pitches your game allows.",
+      "onlineSafe": true,
+      "tags": [
+        "recruiting"
+      ]
+    },
+    {
+      "id": "gw-film-room",
+      "table": "gameweek",
+      "range": [
+        17,
+        19
+      ],
+      "tone": "good",
+      "title": "Film Room Breakthrough",
+      "flavor": "Your QB watched 14 straight hours of film and now sees the matrix.",
+      "effect": "Your starting QB and starting {pos} each get +3 OVR.",
+      "effectType": "RATING",
+      "howTo": "Raise both players' overall by about 3 points.",
+      "fallback": "Play this game and the next one difficulty level easier.",
+      "onlineSafe": true,
+      "tags": [
+        "boost"
+      ],
+      "positions": "offense"
+    },
+    {
+      "id": "gw-legit-nil",
+      "table": "gameweek",
+      "range": [
+        17,
+        19
+      ],
+      "tone": "good",
+      "title": "The NIL Deal Was Real",
+      "flavor": "A local car dealership NIL deal turned out to be legitimate, which shocked everyone, especially the dealership.",
+      "effect": "Three starters of your choice get +2 OVR.",
+      "effectType": "RATING",
+      "howTo": "Raise each of their overalls by about 2 points.",
+      "fallback": "Play this game one difficulty level easier.",
+      "onlineSafe": true,
+      "tags": [
+        "nil",
+        "boost"
+      ]
+    },
+    {
+      "id": "gw-refs-love-us",
+      "table": "gameweek",
+      "range": [
+        17,
+        19
+      ],
+      "tone": "good",
+      "title": "The Refs Got Free Pizza",
+      "flavor": "A booster in a cowboy hat sent pizza to the officials' locker room. Totally unrelated, says the booster.",
+      "effect": "Play this game and the next one difficulty level easier.",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "booster"
+      ]
+    },
+    {
+      "id": "gw-lightning-qb",
+      "table": "gameweek",
+      "range": [
+        20,
+        20
+      ],
+      "tone": "good",
+      "title": "Struck by Greatness",
+      "flavor": "Lightning hit the practice field. Your QB caught it. He's fine. He's better than fine.",
+      "effect": "Your starting QB gets +5 OVR for good.",
+      "effectType": "RATING",
+      "howTo": "Raise his overall by about 5 points (throw power and accuracy are a good place to start).",
+      "fallback": "Play your next 3 games one difficulty level easier.",
+      "onlineSafe": true,
+      "tags": [
+        "nat20",
+        "boost"
+      ]
+    },
+    {
+      "id": "gw-anonymous-benefactor",
+      "table": "gameweek",
+      "range": [
+        20,
+        20
+      ],
+      "tone": "good",
+      "title": "Anonymous Benefactor",
+      "flavor": "A booster in a cowboy hat built a new weight room overnight. Nobody saw the construction crew. Nobody asks.",
+      "effect": "Five starters of your choice get +3 OVR.",
+      "effectType": "RATING",
+      "howTo": "Raise each of their overalls by about 3 points.",
+      "fallback": "Play your next 3 games one difficulty level easier.",
+      "onlineSafe": true,
+      "tags": [
+        "nat20",
+        "booster"
+      ]
+    },
+    {
+      "id": "gw-football-gods",
+      "table": "gameweek",
+      "range": [
+        20,
+        20
+      ],
+      "tone": "good",
+      "title": "The Football Gods Smile",
+      "flavor": "The stadium lights flickered, a choir was heard, and the other team's bus got a flat tire.",
+      "effect": "Play this game two difficulty levels easier.",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "nat20"
+      ]
+    },
+    {
+      "id": "off-compliance-raid",
+      "table": "offseason",
+      "range": [
+        1,
+        1
+      ],
+      "tone": "bad",
+      "title": "Compliance Office Raid",
+      "flavor": "Investigators found the 'tutoring' spreadsheet. It had a tab called 'definitely not payments.'",
+      "effect": "Cut your 3 best juniors. The NCAA is also coming.",
+      "effectType": "CUT",
+      "howTo": "Release them from your roster. If your game won't let you, put them at the bottom of the depth chart for the whole season.",
+      "onlineSafe": true,
+      "tags": [
+        "nat1",
+        "investigation"
+      ],
+      "sanction": "heavy"
+    },
+    {
+      "id": "off-garage-crypto",
+      "table": "offseason",
+      "range": [
+        1,
+        1
+      ],
+      "tone": "bad",
+      "title": "NIL by Garage",
+      "flavor": "Your whole recruiting class signed an NIL deal with a crypto company. It was one guy in a garage. The garage is also gone.",
+      "effect": "Drop your two highest-rated commits.",
+      "effectType": "RECRUITING",
+      "howTo": "Remove them from your commit list or recruiting board. If you can't, cut them when they arrive.",
+      "onlineSafe": true,
+      "tags": [
+        "nat1",
+        "nil"
+      ],
+      "sanction": "probation"
+    },
+    {
+      "id": "off-mass-exodus",
+      "table": "offseason",
+      "range": [
+        1,
+        1
+      ],
+      "tone": "bad",
+      "title": "Mass Exodus",
+      "flavor": "The team found out about the new practice schedule (two-a-days, plus a third one 'for fun').",
+      "effect": "Your 5 best non-seniors enter the transfer portal. Cut them.",
+      "effectType": "CUT",
+      "howTo": "Release them from your roster. If you can't, keep them at the bottom of the depth chart all season.",
+      "onlineSafe": true,
+      "tags": [
+        "nat1",
+        "portal"
+      ],
+      "sanction": "moderate"
+    },
+    {
+      "id": "off-duffel-bag",
+      "table": "offseason",
+      "range": [
+        2,
+        4
+      ],
+      "tone": "bad",
+      "title": "Duffel Bag Diplomacy",
+      "flavor": "A booster in a cowboy hat was filmed handing a duffel bag of cash to a recruit in a gas station parking lot. In 4K.",
+      "effect": "Drop your highest-rated commit.",
+      "effectType": "RECRUITING",
+      "howTo": "Remove him from your commits or recruiting board. If you can't, cut him when he arrives.",
+      "onlineSafe": true,
+      "tags": [
+        "booster",
+        "bagman"
+      ],
+      "sanction": "moderate"
+    },
+    {
+      "id": "off-portal-season",
+      "table": "offseason",
+      "range": [
+        2,
+        4
+      ],
+      "tone": "bad",
+      "title": "Portal Season",
+      "flavor": "Your backup QB posted a goodbye note in the notes app, and a starter liked it.",
+      "effect": "Your backup QB and your starting {pos} enter the transfer portal. Cut them (if he's a senior, pick the next best non-senior at that spot).",
+      "effectType": "CUT",
+      "onlineSafe": true,
+      "tags": [
+        "portal"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "off-coordinator-poached",
+      "table": "offseason",
+      "range": [
+        2,
+        4
+      ],
+      "tone": "bad",
+      "title": "Coordinator Poached",
+      "flavor": "Your defensive coordinator left for a 'better opportunity.' It's a smaller school with a lazy river.",
+      "effect": "Your 3 best defensive starters lose 2 OVR each.",
+      "effectType": "RATING",
+      "howTo": "Lower each of their overalls by about 2 points.",
+      "fallback": "Play your first 2 games one difficulty level harder.",
+      "onlineSafe": true,
+      "tags": [
+        "coaching"
+      ]
+    },
+    {
+      "id": "off-hot-dog-contest",
+      "table": "offseason",
+      "range": [
+        2,
+        4
+      ],
+      "tone": "bad",
+      "title": "Hot Dog Contest Champion",
+      "flavor": "Your starting {pos} won a hot dog eating contest at the county fair. 61 dogs. Training camp did not go well.",
+      "effect": "Your starting {pos} loses 4 OVR.",
+      "effectType": "RATING",
+      "howTo": "Lower his overall by about 4 points (speed and stamina first).",
+      "fallback": "Your starting {pos} starts the season on second string for 3 games.",
+      "onlineSafe": true,
+      "tags": [
+        "food"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "off-grade-check",
+      "table": "offseason",
+      "range": [
+        2,
+        4
+      ],
+      "tone": "bad",
+      "title": "Summer School Disaster",
+      "flavor": "Two freshmen thought summer school was optional. It was not. It was the whole point.",
+      "effect": "Cut your two lowest-rated freshmen, or keep them on the bench all season.",
+      "effectType": "CUT",
+      "onlineSafe": true,
+      "tags": [
+        "academics"
+      ]
+    },
+    {
+      "id": "off-offer-freeze",
+      "table": "offseason",
+      "range": [
+        5,
+        7
+      ],
+      "tone": "bad",
+      "title": "Offer Freeze",
+      "flavor": "The athletic director found out what scholarships cost.",
+      "effect": "Offer no more than 15 scholarships this recruiting cycle.",
+      "effectType": "RECRUITING",
+      "howTo": "Count your offers on the recruiting board and stop at 15.",
+      "onlineSafe": true,
+      "tags": [
+        "recruiting"
+      ]
+    },
+    {
+      "id": "off-mascot-visit",
+      "table": "offseason",
+      "range": [
+        5,
+        7
+      ],
+      "tone": "bad",
+      "title": "Stuck in the Mascot",
+      "flavor": "Your top recruit tried on the mascot costume during his official visit. It took three firefighters to get him out.",
+      "effect": "Remove your top uncommitted recruit from your board. He's going elsewhere.",
+      "effectType": "RECRUITING",
+      "howTo": "Take him off your recruiting board and don't offer him again.",
+      "onlineSafe": true,
+      "tags": [
+        "recruiting",
+        "mascot"
+      ]
+    },
+    {
+      "id": "off-greener-pastures",
+      "table": "offseason",
+      "range": [
+        5,
+        7
+      ],
+      "tone": "bad",
+      "title": "Greener Pastures",
+      "flavor": "Your second-best WR saw a highlight video of another school's locker room. It has a slushie machine.",
+      "effect": "Your second-best WR enters the transfer portal. Cut him.",
+      "effectType": "CUT",
+      "onlineSafe": true,
+      "tags": [
+        "portal"
+      ]
+    },
+    {
+      "id": "off-buffet",
+      "table": "offseason",
+      "range": [
+        5,
+        7
+      ],
+      "tone": "bad",
+      "title": "Offseason Buffet Tour",
+      "flavor": "Your starting {pos} spent the summer reviewing every all-you-can-eat buffet in the state. He gave them all five stars.",
+      "effect": "Your starting {pos} loses 2 OVR.",
+      "effectType": "RATING",
+      "howTo": "Lower his overall by about 2 points.",
+      "fallback": "Your starting {pos} misses the first game of the season (second string).",
+      "onlineSafe": true,
+      "tags": [
+        "food"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "off-boring",
+      "table": "offseason",
+      "range": [
+        8,
+        13
+      ],
+      "tone": "neutral",
+      "title": "A Boring Offseason",
+      "flavor": "Nothing happened. The beat reporter wrote 2,000 words about the new turf anyway.",
+      "effect": "No effect.",
+      "effectType": "NONE",
+      "onlineSafe": true,
+      "tags": [
+        "quiet"
+      ]
+    },
+    {
+      "id": "off-new-uniforms",
+      "table": "offseason",
+      "range": [
+        8,
+        13
+      ],
+      "tone": "neutral",
+      "title": "New Uniforms Drop",
+      "flavor": "The new alternates are chrome. All chrome. You can see your reflection from the blimp.",
+      "effect": "Wear your alternate uniforms in your first game, if your game has them.",
+      "effectType": "NONE",
+      "onlineSafe": true,
+      "tags": [
+        "uniforms"
+      ]
+    },
+    {
+      "id": "off-normal-camp",
+      "table": "offseason",
+      "range": [
+        8,
+        13
+      ],
+      "tone": "neutral",
+      "title": "Normal Training Camp",
+      "flavor": "Players ran, lifted, and complained about the heat. Standard stuff.",
+      "effect": "Pick one starter. He gets +1 OVR.",
+      "effectType": "RATING",
+      "howTo": "Raise his overall by about 1 point.",
+      "fallback": "No effect.",
+      "onlineSafe": true,
+      "tags": [
+        "camp"
+      ]
+    },
+    {
+      "id": "off-scheme-tinkering",
+      "table": "offseason",
+      "range": [
+        8,
+        13
+      ],
+      "tone": "neutral",
+      "title": "Scheme Tinkering",
+      "flavor": "Your coach went to a clinic and came back with 'ideas.' Three binders of them.",
+      "effect": "Switch your offensive or defensive playbook to a different one for this season (if your game lets you).",
+      "effectType": "HANDICAP",
+      "howTo": "Look for playbook or scheme settings in your coach or team menu.",
+      "onlineSafe": true,
+      "tags": [
+        "coaching"
+      ]
+    },
+    {
+      "id": "off-coach-podcast",
+      "table": "offseason",
+      "range": [
+        8,
+        13
+      ],
+      "tone": "neutral",
+      "title": "The Coach Starts a Podcast",
+      "flavor": "Episode 1 is 3 hours long and mostly about lawn care.",
+      "effect": "No effect. You must call your team's season a 'process' in your league chat.",
+      "effectType": "NONE",
+      "onlineSafe": true,
+      "tags": [
+        "social-media"
+      ]
+    },
+    {
+      "id": "off-camp-breakout",
+      "table": "offseason",
+      "range": [
+        14,
+        16
+      ],
+      "tone": "good",
+      "title": "Training Camp Breakout",
+      "flavor": "Your starting {pos} discovered protein shakes and inner peace.",
+      "effect": "Your starting {pos} gets +4 OVR.",
+      "effectType": "RATING",
+      "howTo": "Raise his overall by about 4 points.",
+      "fallback": "Play your first 2 games one difficulty level easier.",
+      "onlineSafe": true,
+      "tags": [
+        "camp",
+        "boost"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "off-portal-steal",
+      "table": "offseason",
+      "range": [
+        14,
+        16
+      ],
+      "tone": "good",
+      "title": "Portal Steal",
+      "flavor": "A transfer at {pos} saw your team's highlight tape and DM'd your coach first.",
+      "effect": "If your game has transfer recruiting, give the best available transfer at {pos} your biggest pitch every week. It doesn't count against your limit.",
+      "effectType": "RECRUITING",
+      "howTo": "Find transfers on your recruiting board and focus on him.",
+      "onlineSafe": true,
+      "tags": [
+        "portal",
+        "recruiting"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "off-strength-coach",
+      "table": "offseason",
+      "range": [
+        14,
+        16
+      ],
+      "tone": "good",
+      "title": "The New Strength Coach Yells a Lot",
+      "flavor": "He showed up with a megaphone and a goat. Nobody knows what the goat is for.",
+      "effect": "Your 5 starting offensive linemen each get +1 OVR.",
+      "effectType": "RATING",
+      "howTo": "Raise each lineman's overall by about 1 point.",
+      "fallback": "Run the ball on your first 2 plays of every game this season. They want to show off.",
+      "onlineSafe": true,
+      "tags": [
+        "camp",
+        "boost"
+      ]
+    },
+    {
+      "id": "off-mixtape-prospect",
+      "table": "offseason",
+      "range": [
+        14,
+        16
+      ],
+      "tone": "good",
+      "title": "Five-Star Mixtape",
+      "flavor": "A prospect's highlight mixtape went viral, and he tagged your school in it. Probably by accident.",
+      "effect": "Pick one uncommitted prospect. He gets your biggest pitch every week this cycle, free.",
+      "effectType": "RECRUITING",
+      "onlineSafe": true,
+      "tags": [
+        "recruiting"
+      ]
+    },
+    {
+      "id": "off-the-leap",
+      "table": "offseason",
+      "range": [
+        17,
+        19
+      ],
+      "tone": "good",
+      "title": "The Leap",
+      "flavor": "Your QB spent the summer at a quarterback guru's camp on a mountain. He came back speaking only in coverages.",
+      "effect": "Your starting QB gets +5 OVR.",
+      "effectType": "RATING",
+      "howTo": "Raise his overall by about 5 points.",
+      "fallback": "Play your first 3 games one difficulty level easier.",
+      "onlineSafe": true,
+      "tags": [
+        "boost"
+      ]
+    },
+    {
+      "id": "off-class-glowup",
+      "table": "offseason",
+      "range": [
+        17,
+        19
+      ],
+      "tone": "good",
+      "title": "Freshman Glow-Up",
+      "flavor": "Your freshmen all grew two inches. The equipment manager has questions.",
+      "effect": "Your 3 highest-rated freshmen each get +4 OVR.",
+      "effectType": "RATING",
+      "howTo": "Raise each of their overalls by about 4 points.",
+      "fallback": "Play your first 2 games one difficulty level easier.",
+      "onlineSafe": true,
+      "tags": [
+        "boost"
+      ]
+    },
+    {
+      "id": "off-lazy-river",
+      "table": "offseason",
+      "range": [
+        17,
+        19
+      ],
+      "tone": "good",
+      "title": "A Booster Built a Lazy River",
+      "flavor": "Recruits love it. Players love it. The athletic director's office now floods every Tuesday.",
+      "effect": "Play your first 3 games one difficulty level easier.",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "booster",
+        "facilities"
+      ]
+    },
+    {
+      "id": "off-chosen-class",
+      "table": "offseason",
+      "range": [
+        20,
+        20
+      ],
+      "tone": "good",
+      "title": "The Chosen Class",
+      "flavor": "Every freshman arrived glowing faintly. The trainers checked. It's not a medical issue.",
+      "effect": "Every freshman on your roster gets +5 OVR.",
+      "effectType": "RATING",
+      "howTo": "Raise each freshman's overall by about 5 points.",
+      "fallback": "Play your first 4 games one difficulty level easier.",
+      "onlineSafe": true,
+      "tags": [
+        "nat20",
+        "boost"
+      ]
+    },
+    {
+      "id": "off-compliance-vacation",
+      "table": "offseason",
+      "range": [
+        20,
+        20
+      ],
+      "tone": "good",
+      "title": "Compliance Office on Vacation",
+      "flavor": "The entire compliance office went on a cruise. With no wifi.",
+      "effect": "If you're under sanctions, they end now. If not, you may make 3 extra scholarship offers this cycle.",
+      "effectType": "RECRUITING",
+      "onlineSafe": true,
+      "tags": [
+        "nat20"
+      ],
+      "clearsSanction": true
+    },
+    {
+      "id": "nd-previous-receipts",
+      "table": "newdynasty",
+      "range": [
+        1,
+        1
+      ],
+      "tone": "bad",
+      "title": "The Last Coach Kept Receipts",
+      "flavor": "You inherited a program under investigation. The last coach left in the night, taking only the trophy case.",
+      "effect": "Your program starts under Heavy sanctions.",
+      "effectType": "RECRUITING",
+      "howTo": "Tap 'Yes' below and the app will track the penalties for you.",
+      "onlineSafe": true,
+      "tags": [
+        "nat1",
+        "investigation"
+      ],
+      "sanction": "heavy"
+    },
+    {
+      "id": "nd-bare-cupboard",
+      "table": "newdynasty",
+      "range": [
+        1,
+        1
+      ],
+      "tone": "bad",
+      "title": "The Cupboard Is Bare",
+      "flavor": "The roster was 'reorganized' by the previous staff on their way out. Mostly with a shredder.",
+      "effect": "Cut your 8 highest-rated players right now.",
+      "effectType": "CUT",
+      "howTo": "Release them from your roster. If your game won't let you, keep them at the bottom of the depth chart all season.",
+      "onlineSafe": true,
+      "tags": [
+        "nat1"
+      ],
+      "sanction": "probation"
+    },
+    {
+      "id": "nd-seniors-99",
+      "table": "newdynasty",
+      "range": [
+        2,
+        5
+      ],
+      "tone": "bad",
+      "title": "Senior Day, Every Day",
+      "flavor": "A figure in a red cowboy hat offered you a deal at a crossroads. You signed before reading it.",
+      "effect": "All seniors become 99 OVR now. Next offseason, cut your 10 best juniors.",
+      "effectType": "RATING",
+      "howTo": "Raise every senior's overall to 99 now. The app will remind you about the juniors.",
+      "fallback": "Play all of season 1 one difficulty level easier. Next offseason, cut your 10 best juniors.",
+      "onlineSafe": true,
+      "tags": [
+        "deal",
+        "devil"
+      ],
+      "later": "Pay the devil: cut your 10 best juniors."
+    },
+    {
+      "id": "nd-qb-soul",
+      "table": "newdynasty",
+      "range": [
+        2,
+        5
+      ],
+      "tone": "bad",
+      "title": "Sold the QB's Soul",
+      "flavor": "Your QB traded his soul for a cannon arm. The paperwork was surprisingly simple.",
+      "effect": "Your starting QB becomes 99 OVR now. Next offseason he transfers out: cut him.",
+      "effectType": "RATING",
+      "howTo": "Raise his overall to 99 now. The app will remind you to cut him.",
+      "fallback": "Play season 1 one difficulty level easier. Next offseason, cut your starting QB.",
+      "onlineSafe": true,
+      "tags": [
+        "deal",
+        "devil"
+      ],
+      "later": "Your QB's soul contract is up: cut your starting QB."
+    },
+    {
+      "id": "nd-recruiting-embargo",
+      "table": "newdynasty",
+      "range": [
+        2,
+        5
+      ],
+      "tone": "bad",
+      "title": "The Embargo Deal",
+      "flavor": "A booster offered to fund everything, with one condition: no 'outsiders' for a year.",
+      "effect": "Every starter gets +3 OVR now. But you can't offer any scholarships in your first recruiting cycle.",
+      "effectType": "RECRUITING",
+      "howTo": "Raise each starter's overall by about 3. Then skip all scholarship offers in recruiting this season.",
+      "fallback": "Play all of season 1 one difficulty level easier. You still can't offer any scholarships in your first recruiting cycle.",
+      "onlineSafe": true,
+      "tags": [
+        "deal",
+        "booster"
+      ]
+    },
+    {
+      "id": "nd-cursed-kicker",
+      "table": "newdynasty",
+      "range": [
+        2,
+        5
+      ],
+      "tone": "bad",
+      "title": "The Cursed Leg",
+      "flavor": "Your kicker found an old boot in the stadium basement. It hums.",
+      "effect": "Your kicker becomes 99 OVR forever. But you must go for it on every 4th down in your opponent's half for all of season 1.",
+      "effectType": "RATING",
+      "howTo": "Raise his overall to 99. Then no punts or field goals past midfield in season 1.",
+      "fallback": "You must go for it on every 4th down in your opponent's half for all of season 1, and that's the whole deal. The leg was a lie.",
+      "onlineSafe": true,
+      "tags": [
+        "deal",
+        "kicker"
+      ]
+    },
+    {
+      "id": "nd-cowboy-hat-booster",
+      "table": "newdynasty",
+      "range": [
+        6,
+        9
+      ],
+      "tone": "bad",
+      "title": "The Cowboy Hat Booster",
+      "flavor": "A booster in a cowboy hat paid for the stadium renovation. He'd like to help with 'personnel decisions.'",
+      "effect": "All season 1 home games are one difficulty level easier. But every season, your highest-rated freshman QB must start the first 2 games.",
+      "effectType": "HANDICAP",
+      "howTo": "Change difficulty before home games. Before each season, put the freshman QB first on the depth chart for 2 games.",
+      "onlineSafe": true,
+      "tags": [
+        "deal",
+        "booster"
+      ]
+    },
+    {
+      "id": "nd-legacy-recruits",
+      "table": "newdynasty",
+      "range": [
+        6,
+        9
+      ],
+      "tone": "bad",
+      "title": "Legacy Admissions",
+      "flavor": "The board of trustees has nephews. Lots of nephews.",
+      "effect": "Every senior gets +2 OVR now. But your first 3 scholarship offers each cycle must go to the lowest-rated prospects in your home state.",
+      "effectType": "RECRUITING",
+      "fallback": "Your first 3 scholarship offers each cycle must go to the lowest-rated prospects in your home state. In return, play your first 2 games one difficulty level easier.",
+      "onlineSafe": true,
+      "tags": [
+        "deal",
+        "recruiting"
+      ]
+    },
+    {
+      "id": "nd-old-playbook",
+      "table": "newdynasty",
+      "range": [
+        6,
+        9
+      ],
+      "tone": "bad",
+      "title": "The Sacred Playbook",
+      "flavor": "The old coach's playbook is in a glass case and the fans will riot if it's changed.",
+      "effect": "Keep your team's current offensive playbook for your first 2 seasons. No changes.",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "coaching"
+      ]
+    },
+    {
+      "id": "nd-loyalty-oath",
+      "table": "newdynasty",
+      "range": [
+        6,
+        9
+      ],
+      "tone": "bad",
+      "title": "The Loyalty Oath",
+      "flavor": "Everyone signed a loyalty oath written on a napkin. It's legally binding in at least one county.",
+      "effect": "Your 5 best players get +3 OVR. But you can't cut anyone or take any transfers in season 1.",
+      "effectType": "RATING",
+      "howTo": "Raise each of their overalls by about 3 points. Then no cuts and no transfer offers this season.",
+      "fallback": "You can't cut anyone or take transfers in season 1, but play your first 3 games one difficulty level easier.",
+      "onlineSafe": true,
+      "tags": [
+        "deal"
+      ]
+    },
+    {
+      "id": "nd-clean-program",
+      "table": "newdynasty",
+      "range": [
+        10,
+        13
+      ],
+      "tone": "neutral",
+      "title": "A Clean Program (Allegedly)",
+      "flavor": "The compliance report came back spotless. Suspiciously spotless. Bleached, even.",
+      "effect": "No effect. Enjoy it while it lasts.",
+      "effectType": "NONE",
+      "onlineSafe": true,
+      "tags": [
+        "quiet"
+      ]
+    },
+    {
+      "id": "nd-new-nickname",
+      "table": "newdynasty",
+      "range": [
+        10,
+        13
+      ],
+      "tone": "neutral",
+      "title": "Nickname Drama",
+      "flavor": "A fan petition to rename the team got 80,000 signatures. Most of them were bots.",
+      "effect": "No game effect. In your league chat, your team now goes by a nickname the other players pick.",
+      "effectType": "NONE",
+      "onlineSafe": true,
+      "tags": [
+        "social-media"
+      ]
+    },
+    {
+      "id": "nd-new-tradition",
+      "table": "newdynasty",
+      "range": [
+        10,
+        13
+      ],
+      "tone": "neutral",
+      "title": "A New Tradition",
+      "flavor": "The fans decided the first play of every home game should be a run up the middle. It's tradition now (as of today).",
+      "effect": "For as long as you coach here, your first play of every home game is a run up the middle.",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "tradition"
+      ]
+    },
+    {
+      "id": "nd-modest-expectations",
+      "table": "newdynasty",
+      "range": [
+        10,
+        13
+      ],
+      "tone": "neutral",
+      "title": "Modest Expectations",
+      "flavor": "The press conference was quiet. Someone asked about parking.",
+      "effect": "Pick one starter. He gets +3 OVR.",
+      "effectType": "RATING",
+      "howTo": "Raise his overall by about 3 points.",
+      "fallback": "No effect.",
+      "onlineSafe": true,
+      "tags": [
+        "boost"
+      ]
+    },
+    {
+      "id": "nd-shiny-facility",
+      "table": "newdynasty",
+      "range": [
+        14,
+        17
+      ],
+      "tone": "good",
+      "title": "The Shiny Facility",
+      "flavor": "The new football building has a waterfall, a barber shop and a room that's just for sneakers.",
+      "effect": "Your 3 best recruits in your first class get +5 OVR when they arrive. But all of season 1, you must go for it on 4th and 2 or shorter.",
+      "effectType": "RATING",
+      "howTo": "When the class arrives, raise their overalls by about 5. The 4th-down rule starts now.",
+      "fallback": "Your top uncommitted recruits get your biggest pitch for free all of season 1. The 4th-down rule still applies.",
+      "onlineSafe": true,
+      "tags": [
+        "deal",
+        "facilities"
+      ]
+    },
+    {
+      "id": "nd-portal-king",
+      "table": "newdynasty",
+      "range": [
+        14,
+        17
+      ],
+      "tone": "good",
+      "title": "The Portal King",
+      "flavor": "You have a sixth sense for transfers. Your phone buzzes 40 times an hour.",
+      "effect": "Cut 2 seniors now. In return, you may offer 3 extra transfers every offseason without counting against your limit.",
+      "effectType": "CUT",
+      "onlineSafe": true,
+      "tags": [
+        "deal",
+        "portal"
+      ]
+    },
+    {
+      "id": "nd-prodigal-alum",
+      "table": "newdynasty",
+      "range": [
+        14,
+        17
+      ],
+      "tone": "good",
+      "title": "The Prodigal Alum",
+      "flavor": "A legendary former QB came back to coach the quarterbacks. He mostly tells stories, but they're good stories.",
+      "effect": "Your starting QB gets +5 OVR. Your backup QB is so intimidated he transfers: cut him.",
+      "effectType": "RATING",
+      "howTo": "Raise the starter's overall by about 5, then cut your backup QB.",
+      "fallback": "Cut your backup QB, then play your first 3 games one difficulty level easier.",
+      "onlineSafe": true,
+      "tags": [
+        "deal"
+      ]
+    },
+    {
+      "id": "nd-recruiting-baron",
+      "table": "newdynasty",
+      "range": [
+        14,
+        17
+      ],
+      "tone": "good",
+      "title": "The Recruiting Baron",
+      "flavor": "Your recruiting coordinator has an uncanny gift and an even more uncanny mustache.",
+      "effect": "Your first recruiting class has no scholarship cap from house rules, and your top 3 targets get your biggest pitch for free every week.",
+      "effectType": "RECRUITING",
+      "onlineSafe": true,
+      "tags": [
+        "recruiting"
+      ]
+    },
+    {
+      "id": "nd-golden-era",
+      "table": "newdynasty",
+      "range": [
+        18,
+        19
+      ],
+      "tone": "good",
+      "title": "A Golden Era Begins",
+      "flavor": "The local paper already printed 'DYNASTY' on the front page. The ink isn't even dry.",
+      "effect": "Every starter gets +2 OVR. Catch: your team's lore now says the mascot is a raccoon. That's it.",
+      "effectType": "RATING",
+      "howTo": "Raise each starter's overall by about 2 points.",
+      "fallback": "Play your first 4 games one difficulty level easier.",
+      "onlineSafe": true,
+      "tags": [
+        "boost"
+      ]
+    },
+    {
+      "id": "nd-hometown-hero",
+      "table": "newdynasty",
+      "range": [
+        18,
+        19
+      ],
+      "tone": "good",
+      "title": "Hometown Hero",
+      "flavor": "Your star HB's grandma runs the best barbecue spot in town and she's on your side now.",
+      "effect": "Your best HB becomes 95 OVR.",
+      "effectType": "RATING",
+      "howTo": "Raise his overall to 95.",
+      "fallback": "Play your first 3 games one difficulty level easier.",
+      "onlineSafe": true,
+      "tags": [
+        "boost"
+      ]
+    },
+    {
+      "id": "nd-anointed",
+      "table": "newdynasty",
+      "range": [
+        20,
+        20
+      ],
+      "tone": "good",
+      "title": "Anointed",
+      "flavor": "A dove landed on your headset at the introductory press conference. It stayed for the whole thing.",
+      "effect": "Every player on your roster gets +3 OVR. If you ever roll sanctions, you may ignore the first one.",
+      "effectType": "RATING",
+      "howTo": "Raise everyone's overall by about 3 points. It's a lot of edits, but you're anointed.",
+      "fallback": "Play all of season 1 one difficulty level easier. You may ignore the first sanctions you roll.",
+      "onlineSafe": true,
+      "tags": [
+        "nat20"
+      ]
+    },
+    {
+      "id": "nd-chosen-five",
+      "table": "newdynasty",
+      "range": [
+        20,
+        20
+      ],
+      "tone": "good",
+      "title": "The Chosen Five",
+      "flavor": "Five players had the same dream about winning a title. You were in it, wearing a really nice suit.",
+      "effect": "Your 5 best players get +10 OVR (max 99).",
+      "effectType": "RATING",
+      "howTo": "Raise each of their overalls by 10.",
+      "fallback": "Play all of season 1 one difficulty level easier.",
+      "onlineSafe": true,
+      "tags": [
+        "nat20"
+      ]
+    },
+    {
+      "id": "lc-boomerang",
+      "table": "chaos",
+      "range": [
+        1,
+        1
+      ],
+      "tone": "bad",
+      "title": "Chaos Boomerang",
+      "flavor": "The chaos gods aimed at the league, missed, and hit you instead.",
+      "effect": "Your own starting {pos} loses 10 OVR.",
+      "effectType": "RATING",
+      "howTo": "Lower your starter's overall by about 10 points.",
+      "fallback": "Your starting {pos} is benched for your next 3 games.",
+      "onlineSafe": true,
+      "tags": [
+        "nat1"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "lc-carousel-home",
+      "table": "chaos",
+      "range": [
+        1,
+        1
+      ],
+      "tone": "bad",
+      "title": "The Carousel Stops at Your House",
+      "flavor": "Your coordinator left for {team}, and he took the playbook with him.",
+      "effect": "Switch your team's offensive playbook to {team}'s playbook for the rest of the season.",
+      "effectType": "HANDICAP",
+      "howTo": "Look for playbook settings in your coach or team menu.",
+      "fallback": "Play your next 2 games one difficulty level harder.",
+      "onlineSafe": true,
+      "tags": [
+        "nat1",
+        "coaching"
+      ]
+    },
+    {
+      "id": "lc-great-flip",
+      "table": "chaos",
+      "range": [
+        2,
+        5
+      ],
+      "tone": "neutral",
+      "title": "The Great Flip",
+      "flavor": "A glitch in the universe swapped two players' souls during a lightning storm.",
+      "effect": "Find the lowest-rated starting {pos} in the league and the highest-rated one, and swap their ratings.",
+      "effectType": "LEAGUE",
+      "howTo": "Use the league's player rankings or team rosters to find them, then edit both players' ratings.",
+      "fallback": "Move the league's best starting {pos} to second string on his team's depth chart for 2 games.",
+      "onlineSafe": false,
+      "tags": [
+        "swap",
+        "ratings"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "lc-cursed-program",
+      "table": "chaos",
+      "range": [
+        2,
+        5
+      ],
+      "tone": "neutral",
+      "title": "Cursed Program",
+      "flavor": "{team} built their new stadium on an old burial ground for retired mascots.",
+      "effect": "{team}'s starting QB loses 10 OVR.",
+      "effectType": "LEAGUE",
+      "howTo": "Open {team}'s roster and lower their QB's overall by about 10.",
+      "fallback": "{team}'s starting QB moves to second string on their depth chart for 3 games.",
+      "onlineSafe": false,
+      "tags": [
+        "curse",
+        "ratings"
+      ]
+    },
+    {
+      "id": "lc-miracle-recruit",
+      "table": "chaos",
+      "range": [
+        2,
+        5
+      ],
+      "tone": "neutral",
+      "title": "Miracle Recruit",
+      "flavor": "A kid walked on at {team} after being discovered throwing hay bales 60 yards at a county fair.",
+      "effect": "{team}'s worst starter at {pos} becomes 90 OVR.",
+      "effectType": "LEAGUE",
+      "howTo": "Open {team}'s roster, find their lowest-rated starter at {pos}, and raise his overall to 90.",
+      "fallback": "{team}'s best backup at {pos} becomes their starter on the depth chart.",
+      "onlineSafe": false,
+      "tags": [
+        "miracle",
+        "ratings"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "lc-coaching-carousel",
+      "table": "chaos",
+      "range": [
+        2,
+        5
+      ],
+      "tone": "neutral",
+      "title": "Coaching Carousel",
+      "flavor": "{team}'s and {team2}'s coaching staffs got on the wrong buses after a conference meeting and nobody noticed.",
+      "effect": "{team} and {team2} swap offensive and defensive playbooks.",
+      "effectType": "LEAGUE",
+      "howTo": "Change each team's playbooks in their team or coach settings (offline you can usually edit CPU teams).",
+      "fallback": "{team} and {team2} each move their starting QB to second string for 1 game while they learn the new system.",
+      "onlineSafe": false,
+      "tags": [
+        "coaching"
+      ]
+    },
+    {
+      "id": "lc-florida-man-epidemic",
+      "table": "chaos",
+      "range": [
+        2,
+        5
+      ],
+      "tone": "neutral",
+      "title": "Florida Man Epidemic",
+      "flavor": "Three {team} starters were arrested for racing riding lawnmowers down a highway on-ramp.",
+      "effect": "{team}'s three best starters are suspended for their next game.",
+      "effectType": "LEAGUE",
+      "howTo": "Move them to second string on {team}'s depth chart for 1 game.",
+      "onlineSafe": false,
+      "tags": [
+        "arrest",
+        "florida-man"
+      ]
+    },
+    {
+      "id": "lc-scooter-fountain",
+      "table": "chaos",
+      "range": [
+        6,
+        9
+      ],
+      "tone": "neutral",
+      "title": "Rival QB's Scooter Crash",
+      "flavor": "{team}'s QB crashed an electric scooter into the campus fountain while filming a video.",
+      "effect": "{team}'s starting QB is out for 2 games.",
+      "effectType": "LEAGUE",
+      "howTo": "Move him to second string on {team}'s depth chart for 2 games.",
+      "onlineSafe": false,
+      "tags": [
+        "arrest"
+      ]
+    },
+    {
+      "id": "lc-bird-migration",
+      "table": "chaos",
+      "range": [
+        6,
+        9
+      ],
+      "tone": "neutral",
+      "title": "League-Wide Bird Migration",
+      "flavor": "A flock of geese has made {team}'s practice field their permanent home. The kicker is terrified.",
+      "effect": "{team}'s kicker loses 15 Kick Accuracy.",
+      "effectType": "LEAGUE",
+      "howTo": "Lower their kicker's kick accuracy by 15.",
+      "fallback": "{team}'s backup kicker becomes their starter.",
+      "onlineSafe": false,
+      "tags": [
+        "kicker",
+        "animals",
+        "ratings"
+      ]
+    },
+    {
+      "id": "lc-golf-cart-pond",
+      "table": "chaos",
+      "range": [
+        6,
+        9
+      ],
+      "tone": "neutral",
+      "title": "Golf Cart Season",
+      "flavor": "{team}'s starting {pos} took a golf cart for a joyride. It ended in a water hazard on the 7th hole.",
+      "effect": "{team}'s starting {pos} loses 5 OVR.",
+      "effectType": "LEAGUE",
+      "howTo": "Lower his overall by about 5.",
+      "fallback": "{team}'s starting {pos} is benched for their next game.",
+      "onlineSafe": false,
+      "tags": [
+        "ratings"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "lc-tutoring-spreads",
+      "table": "chaos",
+      "range": [
+        6,
+        9
+      ],
+      "tone": "neutral",
+      "title": "The Tutoring Scandal Spreads",
+      "flavor": "{team}'s tutors were caught using the same essay for 40 players. It was about a horse.",
+      "effect": "{team}'s starting {pos} and their best player at another position are benched for their next game.",
+      "effectType": "LEAGUE",
+      "howTo": "Move both to second string on {team}'s depth chart for 1 game.",
+      "onlineSafe": false,
+      "tags": [
+        "academics"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "lc-too-quiet",
+      "table": "chaos",
+      "range": [
+        10,
+        13
+      ],
+      "tone": "neutral",
+      "title": "Too Quiet",
+      "flavor": "The whole league behaved this week. Analysts are calling it 'unsettling.'",
+      "effect": "No effect.",
+      "effectType": "NONE",
+      "onlineSafe": true,
+      "tags": [
+        "quiet"
+      ]
+    },
+    {
+      "id": "lc-media-darling",
+      "table": "chaos",
+      "range": [
+        10,
+        13
+      ],
+      "tone": "neutral",
+      "title": "Media Darling",
+      "flavor": "{team}'s starting {pos} did a viral interview and the TV announcers won't stop talking about him.",
+      "effect": "{team}'s starting {pos} gets +5 OVR.",
+      "effectType": "LEAGUE",
+      "howTo": "Raise his overall by about 5.",
+      "fallback": "No effect.",
+      "onlineSafe": false,
+      "tags": [
+        "hype",
+        "ratings"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "lc-kicker-swap",
+      "table": "chaos",
+      "range": [
+        10,
+        13
+      ],
+      "tone": "neutral",
+      "title": "Kicker Freaky Friday",
+      "flavor": "{team}'s kicker and {team2}'s kicker woke up in each other's bodies.",
+      "effect": "Swap the kicking ratings of {team}'s and {team2}'s starting kickers.",
+      "effectType": "LEAGUE",
+      "howTo": "Edit both kickers' kick power and accuracy to match the other.",
+      "fallback": "No effect. The swap didn't take.",
+      "onlineSafe": false,
+      "tags": [
+        "swap",
+        "kicker",
+        "ratings"
+      ]
+    },
+    {
+      "id": "lc-dark-horse",
+      "table": "chaos",
+      "range": [
+        10,
+        13
+      ],
+      "tone": "neutral",
+      "title": "Dark Horse",
+      "flavor": "{team}'s offensive line started a book club. The chemistry is off the charts.",
+      "effect": "Every starting offensive lineman on {team} gets +2 OVR.",
+      "effectType": "LEAGUE",
+      "howTo": "Raise each of their linemen's overalls by about 2.",
+      "fallback": "No effect.",
+      "onlineSafe": false,
+      "tags": [
+        "ratings"
+      ]
+    },
+    {
+      "id": "lc-portal-poach",
+      "table": "chaos",
+      "range": [
+        14,
+        17
+      ],
+      "tone": "good",
+      "title": "Portal Raid",
+      "flavor": "{team}'s best {pos} saw a better offer on social media and left in the middle of the night.",
+      "effect": "{team}'s best starter at {pos} enters the transfer portal: cut him from their roster.",
+      "effectType": "LEAGUE",
+      "howTo": "Open {team}'s roster and release him. If you can't, move him to the bottom of their depth chart.",
+      "onlineSafe": false,
+      "tags": [
+        "portal"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "lc-senior-scandal",
+      "table": "chaos",
+      "range": [
+        14,
+        17
+      ],
+      "tone": "good",
+      "title": "Senior Prank Gone Wrong",
+      "flavor": "{team}'s seniors filled the dean's office with live chickens. The chickens have tenure now.",
+      "effect": "{team}'s 3 best seniors are benched for their next 2 games.",
+      "effectType": "LEAGUE",
+      "howTo": "Move them to second string on {team}'s depth chart for 2 games.",
+      "onlineSafe": false,
+      "tags": [
+        "prank",
+        "animals"
+      ]
+    },
+    {
+      "id": "lc-rival-hex",
+      "table": "chaos",
+      "range": [
+        14,
+        17
+      ],
+      "tone": "good",
+      "title": "Rival Hex",
+      "flavor": "Someone left a cursed foam finger in your rival's locker room.",
+      "effect": "Your biggest rival's starting QB loses 5 OVR.",
+      "effectType": "LEAGUE",
+      "howTo": "Pick your rival, open their roster, and lower their QB's overall by about 5.",
+      "fallback": "Your biggest rival's starting QB is benched for their next game.",
+      "onlineSafe": false,
+      "tags": [
+        "rivalry",
+        "ratings"
+      ]
+    },
+    {
+      "id": "lc-raccoon-invasion",
+      "table": "chaos",
+      "range": [
+        14,
+        17
+      ],
+      "tone": "good",
+      "title": "Raccoon Invasion",
+      "flavor": "Raccoons took over {team}'s football facility. They've been sleeping in the cold tub.",
+      "effect": "{team}'s starting and backup {pos} each lose 3 OVR.",
+      "effectType": "LEAGUE",
+      "howTo": "Lower both players' overalls by about 3.",
+      "fallback": "{team}'s starting {pos} is benched for their next game.",
+      "onlineSafe": false,
+      "tags": [
+        "animals",
+        "ratings"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "lc-talent-heist",
+      "table": "chaos",
+      "range": [
+        18,
+        19
+      ],
+      "tone": "good",
+      "title": "Talent Heist",
+      "flavor": "A clerical error in the registrar's office swapped two players' transcripts. And their talent.",
+      "effect": "Swap the ratings of your worst starter at {pos} and {team}'s best starter at {pos}.",
+      "effectType": "LEAGUE",
+      "howTo": "Edit both players so each has the other's ratings.",
+      "fallback": "{team}'s best starter at {pos} is benched for their next 2 games.",
+      "onlineSafe": false,
+      "tags": [
+        "swap",
+        "ratings"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "lc-curse-lands",
+      "table": "chaos",
+      "range": [
+        18,
+        19
+      ],
+      "tone": "good",
+      "title": "The Curse Lands",
+      "flavor": "A mysterious fog rolled into {team}'s stadium and never left.",
+      "effect": "{team}'s 3 best defenders each lose 5 OVR.",
+      "effectType": "LEAGUE",
+      "howTo": "Lower each of their overalls by about 5.",
+      "fallback": "{team}'s 3 best defenders are benched for their next game.",
+      "onlineSafe": false,
+      "tags": [
+        "curse",
+        "ratings"
+      ]
+    },
+    {
+      "id": "lc-divine-choice",
+      "table": "chaos",
+      "range": [
+        20,
+        20
+      ],
+      "tone": "good",
+      "title": "Divine Intervention",
+      "flavor": "The football gods hand you a lightning bolt and say 'go nuts.'",
+      "effect": "Pick any team in the league. Their starting QB loses 10 OVR, and yours gets +5 OVR.",
+      "effectType": "LEAGUE",
+      "howTo": "Edit both QBs' overalls.",
+      "fallback": "Pick any team: their starting QB is benched for their next 3 games.",
+      "onlineSafe": false,
+      "tags": [
+        "nat20",
+        "ratings"
+      ]
+    },
+    {
+      "id": "lc-chaos-throne",
+      "table": "chaos",
+      "range": [
+        20,
+        20
+      ],
+      "tone": "good",
+      "title": "The Chaos Throne",
+      "flavor": "You sit upon the throne of chaos. It's a folding chair, but still.",
+      "effect": "Pick any League Chaos event from the full list and choose which team it hits.",
+      "effectType": "LEAGUE",
+      "howTo": "Tap 'Every event' at the bottom of the page to see the list.",
+      "onlineSafe": false,
+      "tags": [
+        "nat20"
+      ]
+    },
+    {
+      "id": "ps-coach-bails",
+      "table": "postseason",
+      "range": [
+        1,
+        1
+      ],
+      "tone": "bad",
+      "title": "The Coach Took Another Job",
+      "flavor": "Your head coach accepted another job two days before the bowl. He told the team in a text. With a typo.",
+      "effect": "Play this game on your game's hardest difficulty with no audibles.",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "nat1",
+        "coaching"
+      ]
+    },
+    {
+      "id": "ps-curfew-meltdown",
+      "table": "postseason",
+      "range": [
+        1,
+        1
+      ],
+      "tone": "bad",
+      "title": "Curfew? What Curfew?",
+      "flavor": "Half the starters broke curfew in the bowl city to attend a 2 a.m. foam party at a bowling alley.",
+      "effect": "Your 6 best starters sit out the first half.",
+      "effectType": "BENCH",
+      "howTo": "Move them to second string before kickoff, then move them back at halftime.",
+      "onlineSafe": true,
+      "tags": [
+        "nat1",
+        "curfew"
+      ]
+    },
+    {
+      "id": "ps-draft-optout",
+      "table": "postseason",
+      "range": [
+        2,
+        5
+      ],
+      "tone": "bad",
+      "title": "Draft Prep Mode",
+      "flavor": "Your two best draft-eligible players announced they're skipping the bowl to 'focus on the next level.'",
+      "effect": "Your 2 best juniors or seniors don't play this game.",
+      "effectType": "BENCH",
+      "howTo": "Move them to the bottom of the depth chart for this game.",
+      "onlineSafe": true,
+      "tags": [
+        "opt-out"
+      ]
+    },
+    {
+      "id": "ps-swag-scandal",
+      "table": "postseason",
+      "range": [
+        2,
+        5
+      ],
+      "tone": "bad",
+      "title": "Bowl Swag Scandal",
+      "flavor": "Players were caught selling the bowl gift bags online. Somebody listed the free headphones for $900.",
+      "effect": "Your starting {pos} and starting {pos2} are suspended for this game.",
+      "effectType": "BENCH",
+      "howTo": "Move both to second string for this game.",
+      "onlineSafe": true,
+      "tags": [
+        "swag"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "ps-karaoke-curfew",
+      "table": "postseason",
+      "range": [
+        2,
+        5
+      ],
+      "tone": "bad",
+      "title": "Karaoke Curfew Violation",
+      "flavor": "Your starting {pos} was found at a karaoke bar at 4 a.m. singing a power ballad to a stranger's birthday cake.",
+      "effect": "Your starting {pos} sits out the first half.",
+      "effectType": "BENCH",
+      "howTo": "Swap him with his backup before kickoff and switch back at halftime.",
+      "onlineSafe": true,
+      "tags": [
+        "curfew"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "ps-coordinator-gone",
+      "table": "postseason",
+      "range": [
+        2,
+        5
+      ],
+      "tone": "bad",
+      "title": "The Coordinator Already Left",
+      "flavor": "Your offensive coordinator took a head coaching job and has been on the phone recruiting for his new school all week.",
+      "effect": "No audibles or hot routes in this game.",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "coaching"
+      ]
+    },
+    {
+      "id": "ps-buffet",
+      "table": "postseason",
+      "range": [
+        2,
+        5
+      ],
+      "tone": "bad",
+      "title": "Bowl Week Seafood Buffet",
+      "flavor": "The team toured the bowl city's famous seafood buffet. The buffet won.",
+      "effect": "Your backup QB plays the first quarter.",
+      "effectType": "BENCH",
+      "howTo": "Put your backup QB first on the depth chart before kickoff, then switch back after the first quarter.",
+      "onlineSafe": true,
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "ps-parade-mishap",
+      "table": "postseason",
+      "range": [
+        6,
+        9
+      ],
+      "tone": "bad",
+      "title": "Parade Float Mishap",
+      "flavor": "Your tuba player fell off the bowl parade float. He kept playing. Nobody knows how.",
+      "effect": "Play this game one difficulty level harder.",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "band"
+      ]
+    },
+    {
+      "id": "ps-fire-alarm",
+      "table": "postseason",
+      "range": [
+        6,
+        9
+      ],
+      "tone": "bad",
+      "title": "3 A.M. Fire Alarm",
+      "flavor": "Somebody microwaved fish at the team hotel. Then somebody pulled the fire alarm to cover it up.",
+      "effect": "No timeouts in the first half.",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "hotel"
+      ]
+    },
+    {
+      "id": "ps-bowl-rust",
+      "table": "postseason",
+      "range": [
+        6,
+        9
+      ],
+      "tone": "bad",
+      "title": "Bowl Rust",
+      "flavor": "It's been a month since your last game. Your center forgot the snap count.",
+      "effect": "Your first 5 plays must be runs.",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "rust"
+      ]
+    },
+    {
+      "id": "ps-ring-distraction",
+      "table": "postseason",
+      "range": [
+        6,
+        9
+      ],
+      "tone": "bad",
+      "title": "Distracted by the Rings",
+      "flavor": "The team spent all week arguing about what the bowl rings should look like.",
+      "effect": "Go for it on every 4th and 3 or shorter this game.",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "4th-down"
+      ]
+    },
+    {
+      "id": "ps-happy-to-be-here",
+      "table": "postseason",
+      "range": [
+        10,
+        13
+      ],
+      "tone": "neutral",
+      "title": "Just Happy to Be Here",
+      "flavor": "The players got free sunglasses and a theme park day. Morale is fine.",
+      "effect": "No effect.",
+      "effectType": "NONE",
+      "onlineSafe": true,
+      "tags": [
+        "quiet"
+      ]
+    },
+    {
+      "id": "ps-media-day",
+      "table": "postseason",
+      "range": [
+        10,
+        13
+      ],
+      "tone": "neutral",
+      "title": "Media Day Mishap",
+      "flavor": "Your QB told reporters his favorite food is 'ketchup.' Just ketchup.",
+      "effect": "No game effect. Your league chat gets to roast him.",
+      "effectType": "NONE",
+      "onlineSafe": true,
+      "tags": [
+        "media"
+      ]
+    },
+    {
+      "id": "ps-trick-play",
+      "table": "postseason",
+      "range": [
+        10,
+        13
+      ],
+      "tone": "neutral",
+      "title": "Bowl Game Trickeration",
+      "flavor": "Your coach has been saving a trick play all season. He drew it on a napkin at the team dinner.",
+      "effect": "Run at least one trick play this game.",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "trick-play"
+      ]
+    },
+    {
+      "id": "ps-running-it-back",
+      "table": "postseason",
+      "range": [
+        14,
+        17
+      ],
+      "tone": "good",
+      "title": "We're Running It Back",
+      "flavor": "Your juniors announced at the bowl banquet that they're all coming back next year.",
+      "effect": "Your best junior gets +3 OVR.",
+      "effectType": "RATING",
+      "howTo": "Raise his overall by about 3 points.",
+      "fallback": "Play this game one difficulty level easier.",
+      "onlineSafe": true,
+      "tags": [
+        "boost"
+      ]
+    },
+    {
+      "id": "ps-underdog",
+      "table": "postseason",
+      "range": [
+        14,
+        17
+      ],
+      "tone": "good",
+      "title": "Motivated Underdog",
+      "flavor": "TV analysts picked the other team by 20 points. Your locker room printed it out. In poster size.",
+      "effect": "Play this game one difficulty level easier.",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "underdog"
+      ]
+    },
+    {
+      "id": "ps-senior-sendoff",
+      "table": "postseason",
+      "range": [
+        14,
+        17
+      ],
+      "tone": "good",
+      "title": "Senior Sendoff",
+      "flavor": "The seniors want one more win for the group chat.",
+      "effect": "Every senior gets +2 OVR.",
+      "effectType": "RATING",
+      "howTo": "Raise each senior's overall by about 2 points.",
+      "fallback": "Play this game one difficulty level easier.",
+      "onlineSafe": true,
+      "tags": [
+        "boost"
+      ]
+    },
+    {
+      "id": "ps-bowl-mvp-glow",
+      "table": "postseason",
+      "range": [
+        18,
+        19
+      ],
+      "tone": "good",
+      "title": "MVP Energy",
+      "flavor": "Your starting {pos} has been telling everyone he's going to win bowl MVP. He's weirdly convincing.",
+      "effect": "Your starting {pos} gets +5 OVR, and you play this game one difficulty level easier.",
+      "effectType": "RATING",
+      "howTo": "Raise his overall by about 5, then lower the difficulty for this game.",
+      "fallback": "Play this game two difficulty levels easier.",
+      "onlineSafe": true,
+      "tags": [
+        "boost"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "ps-recruit-hype",
+      "table": "postseason",
+      "range": [
+        18,
+        19
+      ],
+      "tone": "good",
+      "title": "Bowl Week Recruiting Buzz",
+      "flavor": "Five recruits were spotted in the crowd wearing your hats. Allegedly.",
+      "effect": "Your top 3 uncommitted recruits get your biggest pitch for free next week.",
+      "effectType": "RECRUITING",
+      "onlineSafe": true,
+      "tags": [
+        "recruiting"
+      ]
+    },
+    {
+      "id": "ps-bowl-gods",
+      "table": "postseason",
+      "range": [
+        20,
+        20
+      ],
+      "tone": "good",
+      "title": "The Bowl Gods Have Spoken",
+      "flavor": "A rainbow appeared over the stadium. It was in your team colors.",
+      "effect": "Play this game one difficulty level easier, and if you lose, you may replay it once.",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "nat20"
+      ]
+    },
+    {
+      "id": "ps-nobody-opted-out",
+      "table": "postseason",
+      "range": [
+        20,
+        20
+      ],
+      "tone": "good",
+      "title": "Nobody Opted Out",
+      "flavor": "Every single player showed up, including two guys who already graduated.",
+      "effect": "All your starters get +3 OVR for this game.",
+      "effectType": "RATING",
+      "howTo": "Raise their overalls by about 3 now, and lower them back after the game if you want.",
+      "fallback": "Play this game two difficulty levels easier.",
+      "onlineSafe": true,
+      "tags": [
+        "nat20"
+      ]
+    },
+    {
+      "id": "rv-trophy-car-wash",
+      "table": "rivalry",
+      "range": [
+        1,
+        2
+      ],
+      "tone": "bad",
+      "title": "Lost the Trophy at a Car Wash",
+      "flavor": "Your players stole the rivalry trophy, then left it at a car wash. It's been through the wash 30 times.",
+      "effect": "Your 3 best starters are suspended for this game.",
+      "effectType": "BENCH",
+      "howTo": "Move them to second string for this game only.",
+      "onlineSafe": true,
+      "tags": [
+        "trophy",
+        "nat1"
+      ]
+    },
+    {
+      "id": "rv-statue-wrong-colors",
+      "table": "rivalry",
+      "range": [
+        1,
+        2
+      ],
+      "tone": "bad",
+      "title": "Wrong Colors",
+      "flavor": "Your fans snuck over to paint the rival's mascot statue. They used the rival's own colors. It looks great, actually.",
+      "effect": "Play this game on your game's hardest difficulty.",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "mascot",
+        "nat1"
+      ]
+    },
+    {
+      "id": "rv-viral-trash-talk",
+      "table": "rivalry",
+      "range": [
+        1,
+        2
+      ],
+      "tone": "bad",
+      "title": "Trash Talk Goes Nuclear",
+      "flavor": "Your QB's trash-talk video went viral. He mispronounced the rival school's name. Four times.",
+      "effect": "Your starting QB sits out the first half.",
+      "effectType": "BENCH",
+      "howTo": "Start your backup QB, then switch back at halftime.",
+      "onlineSafe": true,
+      "tags": [
+        "trash-talk",
+        "nat1"
+      ]
+    },
+    {
+      "id": "rv-tunnel-scuffle",
+      "table": "rivalry",
+      "range": [
+        3,
+        5
+      ],
+      "tone": "bad",
+      "title": "Tunnel Scuffle",
+      "flavor": "Your starting {pos} got into a pushing match in the tunnel with their mascot.",
+      "effect": "Your starting {pos} is ejected before kickoff. He doesn't play this game.",
+      "effectType": "BENCH",
+      "howTo": "Move him to second string for this game.",
+      "onlineSafe": true,
+      "tags": [
+        "brawl"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "rv-hostile-crowd",
+      "table": "rivalry",
+      "range": [
+        3,
+        5
+      ],
+      "tone": "bad",
+      "title": "The Loudest Crowd in History",
+      "flavor": "Their fans brought cowbells, air horns, and one guy with a tuba.",
+      "effect": "Play this game one difficulty level harder.",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "crowd"
+      ]
+    },
+    {
+      "id": "rv-logo-stomp",
+      "table": "rivalry",
+      "range": [
+        3,
+        5
+      ],
+      "tone": "bad",
+      "title": "Midfield Logo Stomp",
+      "flavor": "Your team stomped on the rival's midfield logo during warmups. A fight almost broke out. Momentum: theirs.",
+      "effect": "No timeouts in the first half, and you must kick off to start the game.",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "trash-talk"
+      ]
+    },
+    {
+      "id": "rv-cursed-trophy",
+      "table": "rivalry",
+      "range": [
+        3,
+        5
+      ],
+      "tone": "bad",
+      "title": "The Trophy Is Cursed",
+      "flavor": "Your kicker touched the rivalry trophy for good luck. It was not good luck.",
+      "effect": "Your kicker loses 10 Kick Accuracy for this game.",
+      "effectType": "RATING",
+      "howTo": "Lower his kick accuracy by 10 now and put it back after the game.",
+      "fallback": "No field goals longer than 30 yards this game.",
+      "onlineSafe": true,
+      "tags": [
+        "trophy",
+        "kicker"
+      ]
+    },
+    {
+      "id": "rv-group-chat-screens",
+      "table": "rivalry",
+      "range": [
+        6,
+        8
+      ],
+      "tone": "bad",
+      "title": "Group Chat Screenshots",
+      "flavor": "Someone on your team leaked your game plan to the rival. It was in a group chat called 'definitely not the game plan.'",
+      "effect": "No audibles or hot routes this game.",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "social-media"
+      ]
+    },
+    {
+      "id": "rv-prove-it",
+      "table": "rivalry",
+      "range": [
+        6,
+        8
+      ],
+      "tone": "bad",
+      "title": "Prove It",
+      "flavor": "Your coach promised the fans you'd 'never punt against these guys.' He meant it.",
+      "effect": "Go for it on every 4th down past midfield this game.",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "4th-down"
+      ]
+    },
+    {
+      "id": "rv-revenge-tour",
+      "table": "rivalry",
+      "range": [
+        6,
+        8
+      ],
+      "tone": "bad",
+      "title": "Their Revenge Tour",
+      "flavor": "They've had this game circled since last year. They printed T-shirts.",
+      "effect": "Play the first half one difficulty level harder, then switch back at halftime.",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "revenge"
+      ]
+    },
+    {
+      "id": "rv-just-a-game",
+      "table": "rivalry",
+      "range": [
+        9,
+        12
+      ],
+      "tone": "neutral",
+      "title": "Just Another Rivalry Game",
+      "flavor": "Both sides agreed to be respectful this year. That lasted until the coin toss.",
+      "effect": "No effect. Win it.",
+      "effectType": "NONE",
+      "onlineSafe": true,
+      "tags": [
+        "quiet"
+      ]
+    },
+    {
+      "id": "rv-throwbacks",
+      "table": "rivalry",
+      "range": [
+        9,
+        12
+      ],
+      "tone": "neutral",
+      "title": "Throwback Game",
+      "flavor": "Both teams are wearing uniforms from an era when helmets were made of leather and hope.",
+      "effect": "Wear throwback or alternate uniforms if your game has them.",
+      "effectType": "NONE",
+      "onlineSafe": true,
+      "tags": [
+        "uniforms"
+      ]
+    },
+    {
+      "id": "rv-trickeration",
+      "table": "rivalry",
+      "range": [
+        9,
+        12
+      ],
+      "tone": "neutral",
+      "title": "Trickeration",
+      "flavor": "Your coach drew up trick plays on the back of the rivalry trophy.",
+      "effect": "Run at least 2 trick plays this game.",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "trick-play"
+      ]
+    },
+    {
+      "id": "rv-statue-guard",
+      "table": "rivalry",
+      "range": [
+        13,
+        15
+      ],
+      "tone": "good",
+      "title": "Statue Guard Duty",
+      "flavor": "Your students guarded the mascot statue all week in sleeping bags. Their spirit is now your spirit.",
+      "effect": "Play this game one difficulty level easier.",
+      "effectType": "HANDICAP",
+      "onlineSafe": true,
+      "tags": [
+        "mascot"
+      ]
+    },
+    {
+      "id": "rv-chip-on-shoulder",
+      "table": "rivalry",
+      "range": [
+        13,
+        15
+      ],
+      "tone": "good",
+      "title": "Chip on His Shoulder",
+      "flavor": "Your starting {pos} was recruited by the rival and they told him he 'wasn't good enough.'",
+      "effect": "Your starting {pos} gets +4 OVR.",
+      "effectType": "RATING",
+      "howTo": "Raise his overall by about 4.",
+      "fallback": "Play this game one difficulty level easier.",
+      "onlineSafe": true,
+      "tags": [
+        "revenge",
+        "boost"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "rv-scout-team-mvp",
+      "table": "rivalry",
+      "range": [
+        13,
+        15
+      ],
+      "tone": "good",
+      "title": "The Scout Team Nailed It",
+      "flavor": "Your scout team QB impersonated their QB so well that your defense now hates him personally.",
+      "effect": "Your 3 best defenders get +2 OVR.",
+      "effectType": "RATING",
+      "howTo": "Raise each of their overalls by about 2.",
+      "fallback": "Play this game one difficulty level easier.",
+      "onlineSafe": true,
+      "tags": [
+        "boost"
+      ]
+    },
+    {
+      "id": "rv-bulletin-board",
+      "table": "rivalry",
+      "range": [
+        16,
+        18
+      ],
+      "tone": "good",
+      "title": "Bulletin Board Material",
+      "flavor": "Their QB said your school 'isn't a real college.' Your players have read it 400 times.",
+      "effect": "Your 3 best defenders get +3 OVR, and you play this game one difficulty level easier.",
+      "effectType": "RATING",
+      "howTo": "Raise their overalls by about 3 and lower the difficulty for this game.",
+      "fallback": "Play this game two difficulty levels easier.",
+      "onlineSafe": true,
+      "tags": [
+        "trash-talk",
+        "boost"
+      ]
+    },
+    {
+      "id": "rv-trophy-stays-home",
+      "table": "rivalry",
+      "range": [
+        16,
+        18
+      ],
+      "tone": "good",
+      "title": "The Trophy Stays Home",
+      "flavor": "Your seniors made a pact: the trophy is not leaving the building.",
+      "effect": "If you win this game, every senior gets +2 OVR.",
+      "effectType": "RATING",
+      "howTo": "After a win, raise each senior's overall by about 2.",
+      "fallback": "If you win this game, play your next game one difficulty level easier.",
+      "onlineSafe": true,
+      "tags": [
+        "trophy"
+      ]
+    },
+    {
+      "id": "rv-recruiting-steal",
+      "table": "rivalry",
+      "range": [
+        16,
+        18
+      ],
+      "tone": "good",
+      "title": "Recruiting Steal",
+      "flavor": "The top recruit you're both chasing is watching this game from the stands.",
+      "effect": "Win this game and your top uncommitted recruit gets your biggest pitch for free for 2 weeks.",
+      "effectType": "RECRUITING",
+      "onlineSafe": true,
+      "tags": [
+        "recruiting"
+      ]
+    },
+    {
+      "id": "rv-legend-born",
+      "table": "rivalry",
+      "range": [
+        19,
+        20
+      ],
+      "tone": "good",
+      "title": "A Rivalry Legend Is Born",
+      "flavor": "Your starting {pos} will be talked about at tailgates for 40 years.",
+      "effect": "Your starting {pos} becomes 95 OVR for good.",
+      "effectType": "RATING",
+      "howTo": "Raise his overall to 95.",
+      "fallback": "Play this game two difficulty levels easier.",
+      "onlineSafe": true,
+      "tags": [
+        "nat20",
+        "boost"
+      ],
+      "positions": "any"
+    },
+    {
+      "id": "rv-rival-imploded",
+      "table": "rivalry",
+      "range": [
+        19,
+        20
+      ],
+      "tone": "good",
+      "title": "The Rival Imploded",
+      "flavor": "Their QB got caught trying to steal your live mascot the night before the game. The mascot is a bull.",
+      "effect": "The rival's starting QB doesn't play this game.",
+      "effectType": "LEAGUE",
+      "howTo": "Move him to second string on their depth chart before kickoff (offline), or ask your commissioner (online).",
+      "fallback": "Play this game two difficulty levels easier.",
+      "onlineSafe": false,
+      "tags": [
+        "nat20",
+        "mascot"
+      ]
+    }
+  ]
+}
