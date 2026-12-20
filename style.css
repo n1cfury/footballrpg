@@ -1,5 +1,14 @@
 /* DYNASTY D20 — turf, chalk and gold. Mobile first. */
 
+/* "Graduate" by The Graduate Project Authors, SIL Open Font License 1.1 (see fonts/OFL.txt). Bundled so the page loads nothing from other sites. */
+@font-face {
+  font-family: "Graduate";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/Graduate-Regular.woff2") format("woff2");
+}
+
 :root {
   --turf-1: #2f8a3a;
   --turf-2: #2a7d34;

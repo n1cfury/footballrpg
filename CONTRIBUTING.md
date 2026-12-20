@@ -106,9 +106,9 @@ node tools/serve.js
 
 ## Hosting your own copy
 
-It's a plain static site: `index.html`, `style.css`, `app.js`, `validate.js` and the `data` folder. To put it on GitHub Pages: in the repository go to **Settings → Pages**, choose **Deploy from a branch**, pick `main` and `/ (root)`, and save. The page appears at `https://<user>.github.io/<repo>/` a minute later.
+It's a plain static site: `index.html`, `style.css`, `app.js`, `validate.js`, and the `data` and `fonts` folders. To put it on GitHub Pages: in the repository go to **Settings → Pages**, choose **Deploy from a branch**, pick `main` and `/ (root)`, and save. The page appears at `https://<user>.github.io/<repo>/` a minute later.
 
-The page loads nothing from other websites except the "Graduate" font from Google Fonts. It uses no keys, accounts, cookies or tracking, and saves only to the player's own browser.
+The page loads nothing from other websites (even the "Graduate" font is bundled in `fonts/`, under the SIL Open Font License in `fonts/OFL.txt`). It uses no keys, accounts, cookies or tracking, and saves only to the player's own browser.
 
 ## Sanction levels (house rules)
 

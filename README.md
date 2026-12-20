@@ -53,4 +53,4 @@ Send us your best (worst?) ideas! If you know your way around GitHub, see **[CON
 
 ## License
 
-Free to use and share under the MIT license. See [LICENSE](LICENSE).
+Free to use and share under the MIT license. See [LICENSE](LICENSE). The "Graduate" font is under the SIL Open Font License ([fonts/OFL.txt](fonts/OFL.txt)).
