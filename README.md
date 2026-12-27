@@ -25,7 +25,7 @@ That's it. The page counts the weeks for you.
   - Tick **Postseason game** for bowls and playoffs (it turns on by itself after week 12).
   - Tick **Rivalry game** for bigger swings, good and bad.
 - **Offseason:** once, after your bowl game.
-- **New Dynasty:** once, when you take over a school. Deals with the devil.
+- **New Dynasty:** once each time you take over a school. Deals with the devil.
 - **League Chaos:** any time. Messes with a random team in your league.
 
 🟡 Gold **20** = something amazing. ⚫ Black **1** = disaster.
@@ -34,6 +34,8 @@ That's it. The page counts the weeks for you.
 
 - **Online league?** Tap the gear and choose **Online**. Anything that would change someone else's team says **Commissioner approval needed**, so nobody's season gets wrecked without asking.
 - **Want everyone in the league to get the same roll?** Have everyone type the same **League code** under *More options*.
+- **Changing schools?** Tap **I took a new coaching job** on the Offseason tab or in Settings. Your history comes with you; sanctions and old deals stay behind.
+- **Conferences shuffled?** You pick which teams are in yours, under *More options*.
 - **Too easy?** Set the chaos level to **Spicy** or **Florida Man** under *More options*.
 - **Got sanctioned?** NCAA-style penalties (scholarship cuts, bowl bans, even the death penalty) show up at the top and count down each season. They're house rules for fun, not real rules.
 - **Have a funny idea?** Tap **Add your own event**. It's saved on your phone and gets mixed into your rolls.

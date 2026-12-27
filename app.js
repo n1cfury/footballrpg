@@ -63,8 +63,7 @@
 
   // ---------- state ----------
   var DATA = null;
-  var TEAMS = [];          // [{name, conf}]
-  var CONFS = [];
+  var TEAMS = [];          // [{name}], A to Z
   var badTables = new Set();
   var canSave = true;
   var rolling = false;
@@ -77,6 +76,7 @@
         online: false,
         myTeam: '',
         humanTeams: [],
+        confTeams: [],        // the player's own conference, picked by hand
         leagueCode: '',
         chaos: 'mild',
         tablesOn: { gameweek: true, offseason: true, newdynasty: true, chaos: true, postseason: true, rivalry: true },
@@ -114,6 +114,7 @@
       if (!Array.isArray(d.custom)) d.custom = [];
       if (!Array.isArray(d.debts)) d.debts = [];
       if (!Array.isArray(d.settings.humanTeams)) d.settings.humanTeams = [];
+      if (!Array.isArray(d.settings.confTeams)) d.settings.confTeams = [];
       S = d;
     } catch (e) {
       // Saved data unreadable or storage blocked: start fresh, keep working.
@@ -166,10 +167,6 @@
   }
   function tabTables() {
     return DATA.tables.filter(function (t) { return t.tab && tableOn(t.id); });
-  }
-  function myConf() {
-    var t = TEAMS.filter(function (x) { return x.name === S.settings.myTeam; })[0];
-    return t ? t.conf : '';
   }
   function posName(code) { return (DATA.positionNames && DATA.positionNames[code]) || code; }
   function effRange(ev) { return window.DD20Check.effectiveRange(ev, S.settings.chaos); }
@@ -243,8 +240,8 @@
     var pool = TEAMS.filter(function (t) { return t.name !== me; });
     var mode = S.settings.chaosPick;
     var filtered = pool;
-    if (mode === 'conf' && myConf()) {
-      filtered = pool.filter(function (t) { return t.conf === myConf(); });
+    if (mode === 'conf') {
+      filtered = pool.filter(function (t) { return S.settings.confTeams.indexOf(t.name) !== -1; });
     } else if (mode === 'cpu') {
       filtered = pool.filter(function (t) { return humans.indexOf(t.name) === -1; });
     }
@@ -535,7 +532,7 @@
     var isGame = res.tab === 'gameweek';
     if (isGame) advanceAfterGame(res.post);
     if (res.later && !S.debts.some(function (d) { return d.text === res.later; })) {
-      S.debts.push({ id: 'd' + Date.now(), text: res.later, season: S.season });
+      S.debts.push({ id: 'd' + Date.now(), text: res.later, season: S.season + (S.phase === 'post' ? 1 : 0) });
     }
     pushLog(res);
     save();
@@ -651,7 +648,7 @@
     var ss = activeSanctionSeason();
     if (ss && ss.rollShift) bits.push('Probation: rolls ' + Math.abs(ss.rollShift) + ' worse');
     if ((S.settings.leagueCode || '').trim()) bits.push('League code on: your league sees the same roll');
-    if (S.tab === 'newdynasty') bits.push('Roll this one once per dynasty');
+    if (S.tab === 'newdynasty') bits.push('Roll this once per school');
     $('#rollHint').textContent = bits.join(' · ');
   }
 
@@ -732,7 +729,7 @@
     if (res.versionHelp) h += '<p class="r-small">' + esc(res.versionHelp) + '</p>';
     if (res.alt) h += '<div class="alt"><strong>No approval? Do this instead:</strong><p>' + esc(res.alt) + '</p></div>';
     if (res.later) h += '<p class="r-small">📌 Saved a reminder for your next offseason: ' + esc(res.later) + '</p>';
-    if (res.tab === 'newdynasty') h += '<p class="r-small">This is a once-per-dynasty roll. No take-backs.</p>';
+    if (res.tab === 'newdynasty') h += '<p class="r-small">You roll this once per school. No take-backs.</p>';
 
     // Sanctions offer
     var st = sanctionStatus();
@@ -909,14 +906,18 @@
   function teamOptions(select, placeholder, exclude) {
     select.innerHTML = '';
     select.appendChild(el('option', { value: '' }, esc(placeholder)));
-    CONFS.forEach(function (c) {
-      var g = el('optgroup', { label: c.name });
-      c.teams.forEach(function (t) {
-        if (exclude && exclude.indexOf(t) !== -1) return;
-        g.appendChild(el('option', { value: t }, esc(t)));
-      });
-      if (g.children.length) select.appendChild(g);
+    TEAMS.forEach(function (t) {
+      if (exclude && exclude.indexOf(t.name) !== -1) return;
+      select.appendChild(el('option', { value: t.name }, esc(t.name)));
     });
+  }
+  // A "pick teams" menu plus the list of teams already picked.
+  function renderTeamPicker(key, placeholder) {
+    var picked = S.settings[key];
+    teamOptions($('[data-addteam="' + key + '"]'), placeholder, picked.concat(S.settings.myTeam ? [S.settings.myTeam] : []));
+    $('[data-teamlist="' + key + '"]').innerHTML = picked.map(function (t) {
+      return '<li>' + esc(t) + '<button type="button" data-unpick="' + esc(t) + '" data-key="' + key + '" aria-label="Remove ' + esc(t) + '">×</button></li>';
+    }).join('');
   }
 
   function renderSettings() {
@@ -959,12 +960,9 @@
     });
 
     $$('input[name="chaosPick"]').forEach(function (i) { i.checked = i.value === s.chaosPick; });
-    $('#confHint').textContent = s.myTeam ? (myConf() ? 'Your conference: ' + myConf() : '') : 'Pick your team above first.';
-    teamOptions($('#humanAdd'), '+ Add a team run by a person', s.humanTeams.concat(s.myTeam ? [s.myTeam] : []));
-    var hl = $('#humanList');
-    hl.innerHTML = s.humanTeams.map(function (t) {
-      return '<li>' + esc(t) + '<button type="button" data-unhuman="' + esc(t) + '" aria-label="Remove ' + esc(t) + '">×</button></li>';
-    }).join('');
+    $('#confHint').textContent = s.confTeams.length < 2 ? 'Add at least 2 teams below first.' : s.confTeams.length + ' teams picked below.';
+    renderTeamPicker('confTeams', '+ Add a team in my conference');
+    renderTeamPicker('humanTeams', '+ Add a team run by a person');
 
     $('#leagueCode').value = s.leagueCode || '';
     $$('input[name="ratingEdits"]').forEach(function (i) { i.checked = i.value === s.ratingEdits; });
@@ -997,7 +995,7 @@
       if (t.name === 'version') setSetting('version', t.value);
       else if (t.name === 'dynasty') setSetting('online', t.value === 'online');
       else if (t.id === 'myTeam') {
-        S.settings.humanTeams = S.settings.humanTeams.filter(function (x) { return x !== t.value; });
+        dropFromLists(t.value);
         setSetting('myTeam', t.value);
       }
       else if (t.name === 'chaos') setSetting('chaos', t.value);
@@ -1008,8 +1006,10 @@
         save(); renderAll();
       }
       else if (t.name === 'chaosPick') setSetting('chaosPick', t.value);
-      else if (t.id === 'humanAdd') {
-        if (t.value && S.settings.humanTeams.indexOf(t.value) === -1) S.settings.humanTeams.push(t.value);
+      else if (t.dataset && t.dataset.addteam) {
+        var list = S.settings[t.dataset.addteam];
+        if (t.value && list.indexOf(t.value) === -1) list.push(t.value);
+        list.sort(byName);
         save(); renderAll();
       }
       else if (t.name === 'ratingEdits') setSetting('ratingEdits', t.value);
@@ -1022,10 +1022,11 @@
       renderHint();
     });
     dlg.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-unhuman]');
+      var t = e.target.closest('[data-unpick]');
       if (t) {
-        var name = t.getAttribute('data-unhuman');
-        S.settings.humanTeams = S.settings.humanTeams.filter(function (x) { return x !== name; });
+        var name = t.getAttribute('data-unpick');
+        var key = t.getAttribute('data-key');
+        S.settings[key] = S.settings[key].filter(function (x) { return x !== name; });
         save(); renderAll();
       }
     });
@@ -1049,6 +1050,52 @@
       $('#result').innerHTML = '';
       renderAll();
       toast('Fresh start.');
+    });
+  }
+
+  // ---------- new coaching job ----------
+  function byName(a, b) { return a.toLowerCase() < b.toLowerCase() ? -1 : 1; }
+  function dropFromLists(team) {
+    ['humanTeams', 'confTeams'].forEach(function (k) {
+      S.settings[k] = S.settings[k].filter(function (x) { return x !== team; });
+    });
+  }
+  function openJobDialog() {
+    if (!DATA) return;
+    var me = S.settings.myTeam;
+    teamOptions($('#jobTeam'), 'Pick your new school', me ? [me] : []);
+    $('#jobError').textContent = '';
+    openDialog('#jobDlg');
+  }
+  function takeJob(team) {
+    var old = S.settings.myTeam;
+    // Same conference? Your old school takes your spot on the list. Otherwise start the list over.
+    var sameConf = S.settings.confTeams.indexOf(team) !== -1;
+    dropFromLists(team);
+    if (!sameConf) S.settings.confTeams = [];
+    else if (old) S.settings.confTeams = S.settings.confTeams.concat([old]).sort(byName);
+    S.settings.myTeam = team;
+    // Penalties and old deals belong to the school, not the coach.
+    var hadSanctions = !!S.sanction;
+    S.sanction = null;
+    S.debts = [];
+    addNote('New job! ' + (old ? 'Left ' + old + ' for ' + team : 'Took over at ' + team) + '.' +
+      (hadSanctions ? ' The sanctions are somebody else\'s problem now.' : ''));
+    lastResult = null;
+    $('#result').innerHTML = '';
+    if (tableOn('newdynasty')) S.tab = 'newdynasty';
+    save();
+    renderAll();
+    toast('Welcome to ' + team + '!' + (S.tab === 'newdynasty' ? ' Roll to see what you walked into.' : ''));
+  }
+  function wireJob() {
+    $$('[data-newjob]').forEach(function (b) { b.addEventListener('click', openJobDialog); });
+    $('#jobTake').addEventListener('click', function () {
+      var team = $('#jobTeam').value;
+      if (!team) { $('#jobError').textContent = 'Pick a school first.'; $('#jobTeam').focus(); return; }
+      closeDialog($('#jobDlg'));
+      if ($('#settingsDlg').open) closeDialog($('#settingsDlg'));
+      takeJob(team);
     });
   }
 
@@ -1290,6 +1337,7 @@
 
     wireSettings();
     wireTracker();
+    wireJob();
     wireAddForm();
   }
 
@@ -1312,9 +1360,7 @@
     Promise.all([fetchJson('data/events.json'), fetchJson('data/teams.json')]).then(function (res) {
       DATA = res[0];
       var teamsDoc = res[1];
-      CONFS = (teamsDoc && teamsDoc.conferences) || [];
-      TEAMS = [];
-      CONFS.forEach(function (c) { (c.teams || []).forEach(function (t) { TEAMS.push({ name: t, conf: c.name }); }); });
+      TEAMS = ((teamsDoc && teamsDoc.teams) || []).slice().sort(byName).map(function (t) { return { name: t }; });
 
       var check = window.DD20Check.validateEvents(DATA);
       badTables = check.badTables;
@@ -1327,7 +1373,7 @@
         }
       }
       if (check.warnings.length && window.console) console.warn('DYNASTY D20:', check.warnings);
-      if (!TEAMS.length) TEAMS = [{ name: 'a random team', conf: '' }, { name: 'another random team', conf: '' }];
+      if (!TEAMS.length) TEAMS = [{ name: 'a random team' }, { name: 'another random team' }];
       renderAll();
     }).catch(function (err) {
       var local = location.protocol === 'file:';

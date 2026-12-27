@@ -29,18 +29,18 @@ if (events) {
 
 const teams = readJson('data/teams.json');
 if (teams) {
-  const confs = Array.isArray(teams.conferences) ? teams.conferences : [];
+  const list = Array.isArray(teams.teams) ? teams.teams : [];
   const seen = new Set();
-  let count = 0;
-  confs.forEach((c) => {
-    if (!c.name || !Array.isArray(c.teams)) { console.error(`✗ teams.json: every conference needs a "name" and a "teams" list.`); failed = true; return; }
-    c.teams.forEach((t) => {
-      if (seen.has(t)) { console.error(`✗ teams.json: "${t}" is listed twice.`); failed = true; }
-      seen.add(t); count++;
-    });
+  list.forEach((t, i) => {
+    if (typeof t !== 'string' || !t.trim()) { console.error(`✗ teams.json: team #${i + 1} needs a name.`); failed = true; return; }
+    if (seen.has(t)) { console.error(`✗ teams.json: "${t}" is listed twice.`); failed = true; }
+    seen.add(t);
+    if (i && typeof list[i - 1] === 'string' && list[i - 1].toLowerCase() > t.toLowerCase()) {
+      console.error(`✗ teams.json: "${t}" is out of order. Keep the list A to Z.`); failed = true;
+    }
   });
-  if (count < 2) { console.error('✗ teams.json needs at least 2 teams.'); failed = true; }
-  else console.log(`✓ data/teams.json: ${count} teams in ${confs.length} conferences.`);
+  if (list.length < 2) { console.error('✗ teams.json needs a "teams" list with at least 2 teams.'); failed = true; }
+  else if (!failed) console.log(`✓ data/teams.json: ${list.length} teams, A to Z.`);
 }
 
 process.exit(failed ? 1 : 0);

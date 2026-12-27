@@ -123,7 +123,7 @@ Loosely modeled on the kinds of penalties the NCAA has handed out over the years
 
 ## Teams
 
-`data/teams.json` lists FBS teams by conference. Conferences change a lot, and older games use older lineups, so fixes are welcome. Each team name should appear once.
+`data/teams.json` is one list of FBS schools, A to Z. It leaves out conferences on purpose: they change every year, and players can realign them in their own dynasty. Each school should appear once, in alphabetical order.
 
 ## Code changes
 

@@ -20,7 +20,7 @@
       "id": "newdynasty",
       "name": "New Dynasty Scandal",
       "short": "New Dynasty",
-      "when": "Roll once when you take over a program. Deals with the devil.",
+      "when": "Roll once each time you take over a school. Deals with the devil.",
       "tab": true
     },
     {
@@ -1402,7 +1402,7 @@
       "effect": "All seniors become 99 OVR now. Next offseason, cut your 10 best juniors.",
       "effectType": "RATING",
       "howTo": "Raise every senior's overall to 99 now. The app will remind you about the juniors.",
-      "fallback": "Play all of season 1 one difficulty level easier. Next offseason, cut your 10 best juniors.",
+      "fallback": "Play all of your first season one difficulty level easier. Next offseason, cut your 10 best juniors.",
       "onlineSafe": true,
       "tags": [
         "deal",
@@ -1423,7 +1423,7 @@
       "effect": "Your starting QB becomes 99 OVR now. Next offseason he transfers out: cut him.",
       "effectType": "RATING",
       "howTo": "Raise his overall to 99 now. The app will remind you to cut him.",
-      "fallback": "Play season 1 one difficulty level easier. Next offseason, cut your starting QB.",
+      "fallback": "Play your first season one difficulty level easier. Next offseason, cut your starting QB.",
       "onlineSafe": true,
       "tags": [
         "deal",
@@ -1444,7 +1444,7 @@
       "effect": "Every starter gets +3 OVR now. But you can't offer any scholarships in your first recruiting cycle.",
       "effectType": "RECRUITING",
       "howTo": "Raise each starter's overall by about 3. Then skip all scholarship offers in recruiting this season.",
-      "fallback": "Play all of season 1 one difficulty level easier. You still can't offer any scholarships in your first recruiting cycle.",
+      "fallback": "Play all of your first season one difficulty level easier. You still can't offer any scholarships in your first recruiting cycle.",
       "onlineSafe": true,
       "tags": [
         "deal",
@@ -1461,10 +1461,10 @@
       "tone": "bad",
       "title": "The Cursed Leg",
       "flavor": "Your kicker found an old boot in the stadium basement. It hums.",
-      "effect": "Your kicker becomes 99 OVR forever. But you must go for it on every 4th down in your opponent's half for all of season 1.",
+      "effect": "Your kicker becomes 99 OVR forever. But you must go for it on every 4th down in your opponent's half for all of your first season.",
       "effectType": "RATING",
-      "howTo": "Raise his overall to 99. Then no punts or field goals past midfield in season 1.",
-      "fallback": "You must go for it on every 4th down in your opponent's half for all of season 1, and that's the whole deal. The leg was a lie.",
+      "howTo": "Raise his overall to 99. Then no punts or field goals past midfield in your first season.",
+      "fallback": "You must go for it on every 4th down in your opponent's half for all of your first season, and that's the whole deal. The leg was a lie.",
       "onlineSafe": true,
       "tags": [
         "deal",
@@ -1481,7 +1481,7 @@
       "tone": "bad",
       "title": "The Cowboy Hat Booster",
       "flavor": "A booster in a cowboy hat paid for the stadium renovation. He'd like to help with 'personnel decisions.'",
-      "effect": "All season 1 home games are one difficulty level easier. But every season, your highest-rated freshman QB must start the first 2 games.",
+      "effect": "All home games in your first season are one difficulty level easier. But every season, your highest-rated freshman QB must start the first 2 games.",
       "effectType": "HANDICAP",
       "howTo": "Change difficulty before home games. Before each season, put the freshman QB first on the depth chart for 2 games.",
       "onlineSafe": true,
@@ -1536,10 +1536,10 @@
       "tone": "bad",
       "title": "The Loyalty Oath",
       "flavor": "Everyone signed a loyalty oath written on a napkin. It's legally binding in at least one county.",
-      "effect": "Your 5 best players get +3 OVR. But you can't cut anyone or take any transfers in season 1.",
+      "effect": "Your 5 best players get +3 OVR. But you can't cut anyone or take any transfers in your first season.",
       "effectType": "RATING",
       "howTo": "Raise each of their overalls by about 3 points. Then no cuts and no transfer offers this season.",
-      "fallback": "You can't cut anyone or take transfers in season 1, but play your first 3 games one difficulty level easier.",
+      "fallback": "You can't cut anyone or take transfers in your first season, but play your first 3 games one difficulty level easier.",
       "onlineSafe": true,
       "tags": [
         "deal"
@@ -1625,10 +1625,10 @@
       "tone": "good",
       "title": "The Shiny Facility",
       "flavor": "The new football building has a waterfall, a barber shop and a room that's just for sneakers.",
-      "effect": "Your 3 best recruits in your first class get +5 OVR when they arrive. But all of season 1, you must go for it on 4th and 2 or shorter.",
+      "effect": "Your 3 best recruits in your first class get +5 OVR when they arrive. But all of your first season, you must go for it on 4th and 2 or shorter.",
       "effectType": "RATING",
       "howTo": "When the class arrives, raise their overalls by about 5. The 4th-down rule starts now.",
-      "fallback": "Your top uncommitted recruits get your biggest pitch for free all of season 1. The 4th-down rule still applies.",
+      "fallback": "Your top uncommitted recruits get your biggest pitch for free all of your first season. The 4th-down rule still applies.",
       "onlineSafe": true,
       "tags": [
         "deal",
@@ -1740,7 +1740,7 @@
       "effect": "Every player on your roster gets +3 OVR. If you ever roll sanctions, you may ignore the first one.",
       "effectType": "RATING",
       "howTo": "Raise everyone's overall by about 3 points. It's a lot of edits, but you're anointed.",
-      "fallback": "Play all of season 1 one difficulty level easier. You may ignore the first sanctions you roll.",
+      "fallback": "Play all of your first season one difficulty level easier. You may ignore the first sanctions you roll.",
       "onlineSafe": true,
       "tags": [
         "nat20"
@@ -1759,7 +1759,7 @@
       "effect": "Your 5 best players get +10 OVR (max 99).",
       "effectType": "RATING",
       "howTo": "Raise each of their overalls by 10.",
-      "fallback": "Play all of season 1 one difficulty level easier.",
+      "fallback": "Play all of your first season one difficulty level easier.",
       "onlineSafe": true,
       "tags": [
         "nat20"

@@ -410,7 +410,7 @@ main {
 .row { display: flex; align-items: center; gap: 8px; }
 .row.wrap { flex-wrap: wrap; }
 
-.season-actions { text-align: center; margin: 10px 0; }
+.season-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 10px 0; }
 .season-actions .btn { min-height: 56px; font-size: 1.05rem; }
 
 /* ---------- History ---------- */

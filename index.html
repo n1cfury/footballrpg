@@ -86,6 +86,7 @@
 
     <div id="seasonActions" class="season-actions" hidden>
       <button id="nextSeasonBtn" class="btn btn-ghost" type="button">Start next season</button>
+      <button class="btn btn-ghost" type="button" data-newjob>I took a new coaching job</button>
     </div>
 
     <section class="history card" aria-labelledby="histTitle">
@@ -132,6 +133,7 @@
         <span class="field-label">Your team (optional)</span>
         <select id="myTeam"></select>
       </label>
+      <button class="btn btn-small wide" type="button" data-newjob>I took a new coaching job</button>
 
       <details class="more">
         <summary>More options</summary>
@@ -150,13 +152,18 @@
           <legend>League Chaos picks teams from</legend>
           <div class="choices">
             <label class="choice"><input type="radio" name="chaosPick" value="all"><span><strong>The whole league</strong></span></label>
-            <label class="choice"><input type="radio" name="chaosPick" value="conf"><span><strong>Only my conference</strong><small id="confHint">Pick your team above first.</small></span></label>
+            <label class="choice"><input type="radio" name="chaosPick" value="conf"><span><strong>Only my conference</strong><small id="confHint">Add at least 2 teams below first.</small></span></label>
             <label class="choice"><input type="radio" name="chaosPick" value="cpu"><span><strong>Only computer-run teams</strong><small>Skips your team and the teams below.</small></span></label>
           </div>
           <div class="field">
+            <span class="field-label">Teams in my conference</span>
+            <select data-addteam="confTeams" aria-label="Add a team in my conference"></select>
+            <ul data-teamlist="confTeams" class="chips"></ul>
+          </div>
+          <div class="field">
             <span class="field-label">Teams run by people</span>
-            <select id="humanAdd" aria-label="Add a team run by a person"></select>
-            <ul id="humanList" class="chips"></ul>
+            <select data-addteam="humanTeams" aria-label="Add a team run by a person"></select>
+            <ul data-teamlist="humanTeams" class="chips"></ul>
           </div>
         </fieldset>
 
@@ -205,6 +212,23 @@
           </div>
         </fieldset>
       </details>
+    </div>
+  </dialog>
+
+  <!-- New coaching job -->
+  <dialog id="jobDlg" class="sheet small-sheet" aria-labelledby="jobTitle">
+    <div class="sheet-head">
+      <h2 id="jobTitle">New coaching job</h2>
+      <button class="btn btn-small" type="button" data-close>Cancel</button>
+    </div>
+    <div class="sheet-body">
+      <label class="field">
+        <span class="field-label">Where are you headed?</span>
+        <select id="jobTeam"></select>
+      </label>
+      <p id="jobError" class="form-error" role="alert"></p>
+      <p class="help">Your season, week and roll history come with you. Sanctions and old deals stay behind at your old school.</p>
+      <button id="jobTake" class="btn btn-gold wide" type="button">Take the job</button>
     </div>
   </dialog>
 
